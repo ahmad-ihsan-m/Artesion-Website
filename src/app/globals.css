@@ -1,26 +1,146 @@
+/* Google Fonts must come before @import "tailwindcss" */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ── Tailwind v4 CSS-first theme tokens ─────────────────────────────── */
+@theme {
+  /* Colors */
+  --color-background:    #0B0E14;
+  --color-surface:       #111827;
+  --color-surface-2:     #1a2235;
+  --color-accent:        #72A0C1;
+  --color-accent-light:  #9BBFDB;
+  --color-accent-dark:   #4a7fa5;
+  --color-muted:         #6B7280;
+  --color-foreground:    #E5E7EB;
+  --color-border:        rgba(114,160,193,0.15);
+  --color-border-strong: rgba(114,160,193,0.30);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Fonts */
+  --font-sans:    'Poppins', sans-serif;
+  --font-heading: 'Outfit',  sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Animations */
+  --animate-fade-up:    fadeUp   0.6s ease-out forwards;
+  --animate-fade-in:    fadeIn   0.5s ease-out forwards;
+  --animate-float:      float    6s   ease-in-out infinite;
+  --animate-shimmer:    shimmer  3s   linear infinite;
+  --animate-pulse-slow: pulse    4s   ease-in-out infinite;
+
+  /* Keyframes */
+  @keyframes fadeUp {
+    0%   { opacity: 0; transform: translateY(24px); }
+    100% { opacity: 1; transform: translateY(0);    }
+  }
+  @keyframes fadeIn {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px);  }
+    50%       { transform: translateY(-12px); }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
   }
 }
 
+/* ── Dark variant ────────────────────────────────────────────────────── */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Base styles ─────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0B0E14;
+  color: #E5E7EB;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* ── Utility classes ─────────────────────────────────────────────────── */
+
+/* Grid background */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(114,160,193,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(114,160,193,0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(17,24,37,0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(114,160,193,0.15);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.glass-card:hover {
+  border-color: rgba(114,160,193,0.30);
+  box-shadow: 0 8px 32px rgba(114,160,193,0.12), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #72A0C1, #9BBFDB);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Radial gradient utility */
+.bg-gradient-radial {
+  background: radial-gradient(var(--tw-gradient-stops));
+}
+
+/* Shimmer text */
+.shimmer-text {
+  background: linear-gradient(90deg, #72A0C1 0%, #c8dff0 50%, #72A0C1 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Accent divider */
+.accent-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #72A0C1, transparent);
+}
+
+/* Glow helpers */
+.glow      { box-shadow: 0 0 20px rgba(114,160,193,0.3); }
+.glow-text { text-shadow: 0 0 30px rgba(114,160,193,0.5); }
+
+/* Animation helpers */
+.animate-fade-up    { animation: fadeUp   0.6s ease-out forwards; }
+.animate-fade-in    { animation: fadeIn   0.5s ease-out forwards; }
+.animate-float      { animation: float    6s   ease-in-out infinite; }
+.animate-pulse-slow { animation: pulse    4s   ease-in-out infinite; }
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: #0B0E14; }
+::-webkit-scrollbar-thumb { background: rgba(114,160,193,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(114,160,193,0.5); }
+
+/* ── Blog prose ──────────────────────────────────────────────────────── */
+.prose-hima                   { color: #D1D5DB; line-height: 1.8; }
+.prose-hima h1,
+.prose-hima h2,
+.prose-hima h3                { color: #E5E7EB; font-family: 'Outfit', sans-serif; font-weight: 700; margin: 1.5rem 0 0.75rem; }
+.prose-hima p                 { margin-bottom: 1rem; }
+.prose-hima a                 { color: #72A0C1; text-decoration: underline; }
+.prose-hima code              { background: rgba(114,160,193,0.1); border: 1px solid rgba(114,160,193,0.2); border-radius: 4px; padding: 0.1em 0.4em; font-size: 0.875em; }
+.prose-hima pre               { background: #111827; border: 1px solid rgba(114,160,193,0.15); border-radius: 8px; padding: 1rem; overflow-x: auto; margin: 1rem 0; }
+.prose-hima ul, .prose-hima ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+.prose-hima li                { margin-bottom: 0.25rem; }
+.prose-hima blockquote        { border-left: 3px solid #72A0C1; padding-left: 1rem; color: #9CA3AF; margin: 1rem 0; font-style: italic; }
