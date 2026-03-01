@@ -1,11 +1,10 @@
-import { Eye, Target, CheckCircle2 } from "lucide-react";
+import { Eye, Target, CheckCircle2 } from 'lucide-react';
 
 const misi = [
-  "Mengembangkan potensi akademik dan non-akademik mahasiswa Informatika melalui program kerja yang terstruktur.",
-  "Membangun jaringan profesional antar mahasiswa, alumni, dan industri teknologi.",
-  "Menyediakan wadah kreatif dan inovatif untuk pengembangan ide dan karya mahasiswa.",
-  "Meningkatkan kesadaran sosial dan kontribusi nyata kepada masyarakat melalui program pengabdian.",
-  "Menjalin kerjasama aktif dengan himpunan mahasiswa dari universitas lain.",
+  'Membina karakter, etika, dan kompetensi mahasiswa AI IPB University agar menjadi insan yang profesional dan berdaya saing global.',
+  'Mendorong iklim riset dan pengembangan teknologi kecerdasan buatan sebagai solusi atas tantangan di sektor pertanian, kelautan, dan biosains tropika.',
+  'Membangun ekosistem kolaborasi yang sinergis dan inklusif dengan berbagai pemangku kepentingan, baik di dalam maupun di luar lingkungan kampus.',
+  'Mengakselerasi transformasi teknologi AI untuk pencerahan, kemaslahatan, dan peningkatan kualitas hidup masyarakat luas.'
 ];
 
 export default function VisiMisiSection() {
@@ -17,12 +16,8 @@ export default function VisiMisiSection() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <span className="inline-block text-xs font-semibold text-[#72A0C1] tracking-widest uppercase mb-3">
-            Visi & Misi
-          </span>
-          <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white mb-4">
-            Arah & Tujuan Organisasi
-          </h2>
+          <span className="inline-block text-xs font-semibold text-[#72A0C1] tracking-widest uppercase mb-3">Visi & Misi</span>
+          <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white mb-4">Arah & Tujuan Organisasi</h2>
           <div className="accent-divider w-24 mx-auto" />
         </div>
 
@@ -43,14 +38,13 @@ export default function VisiMisiSection() {
 
               <div className="border-l-2 border-[#72A0C1] pl-6">
                 <p className="text-[#D1D5DB] text-lg leading-relaxed italic">
-                  &ldquo;Menjadi himpunan mahasiswa yang unggul, inovatif, dan
-                  berdampak dalam membentuk ekosistem Informatika yang
-                  berkelanjutan di Telkom University dan Indonesia.&rdquo;
+                  &ldquo;Menjadikan ARTESION sebagai pusat pergerakan mahasiswa Kecerdasan Buatan yang unggul, adaptif, dan berjiwa techno-socio entrepreneur, guna mendorong inovasi teknologi pada bidang pertanian, kelautan, dan biosains
+                  tropika secara berkelanjutan.&rdquo;
                 </p>
               </div>
 
               <div className="mt-8 flex flex-wrap gap-2">
-                {["Unggul", "Inovatif", "Berdampak", "Berkelanjutan"].map((kw) => (
+                {['Unggul', 'Inovatif', 'Berdampak', 'Berkelanjutan'].map((kw) => (
                   <span key={kw} className="px-3 py-1 rounded-full text-xs border border-[rgba(114,160,193,0.2)] text-[#72A0C1] bg-[rgba(114,160,193,0.06)]">
                     {kw}
                   </span>
@@ -79,9 +73,7 @@ export default function VisiMisiSection() {
                     <div className="flex-shrink-0 mt-0.5">
                       <CheckCircle2 size={16} className="text-[#72A0C1] group-hover:scale-110 transition-transform" />
                     </div>
-                    <p className="text-[#9CA3AF] text-sm leading-relaxed group-hover:text-[#D1D5DB] transition-colors">
-                      {item}
-                    </p>
+                    <p className="text-[#9CA3AF] text-sm leading-relaxed group-hover:text-[#D1D5DB] transition-colors">{item}</p>
                   </li>
                 ))}
               </ul>

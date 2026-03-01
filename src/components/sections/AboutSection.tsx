@@ -48,7 +48,7 @@ export default function AboutSection() {
             </p>
 
             <div className="flex flex-wrap gap-3">
-              {['Periode 2024/2025', '6 Divisi Utama', '40+ Pengurus', 'AI Driven'].map((tag) => (
+              {['Periode 2025/2026', '5 Divisi Utama', '30+ Pengurus', 'AI Driven'].map((tag) => (
                 <span key={tag} className="px-3 py-1 rounded-full text-xs font-medium border border-[rgba(114,160,193,0.2)] text-[#72A0C1] bg-[rgba(114,160,193,0.06)]">
                   {tag}
                 </span>
@@ -72,8 +72,8 @@ export default function AboutSection() {
                   {/* Inisial WA dari Wanda Amaliyah (sesuai CSV) */}
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#72A0C1] to-[#4a7fa5] flex items-center justify-center text-white text-xs font-bold">WA</div>
                   <div>
-                    <p className="text-white text-sm font-semibold">Wanda Amaliyah</p>
-                    <p className="text-[#6B7280] text-xs">Ketua Umum Artesion 2024/2025</p>
+                    <p className="text-white text-sm font-semibold">Irgi Setiawan</p>
+                    <p className="text-[#6B7280] text-xs">Ketua Umum Artesion 2025/2026</p>
                   </div>
                 </div>
               </div>

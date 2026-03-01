@@ -4,7 +4,6 @@ import VisiMisiSection from "@/components/sections/VisiMisiSection";
 import DepartemenPreview from "@/components/sections/DepartemenPreview";
 import StrukturSection from "@/components/sections/StrukturSection";
 import LatestBlogSection from "@/components/sections/LatestBlogSection";
-import CTASection from "@/components/sections/CTASection";
 
 export default function HomePage() {
   return (
@@ -15,7 +14,6 @@ export default function HomePage() {
       <DepartemenPreview />
       <StrukturSection />
       <LatestBlogSection />
-      <CTASection />
     </>
   );
 }

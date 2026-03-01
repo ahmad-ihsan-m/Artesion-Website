@@ -25,7 +25,7 @@ export default function HeroSection() {
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[rgba(114,160,193,0.25)] bg-[rgba(114,160,193,0.08)] text-[#72A0C1] text-xs font-medium mb-8 animate-fade-up">
           <Sparkles size={12} className="animate-pulse" />
-          <span>Kabiner Sora</span>
+          <span>Kabinet Sora</span>
           <Sparkles size={12} className="animate-pulse" />
         </div>
 
