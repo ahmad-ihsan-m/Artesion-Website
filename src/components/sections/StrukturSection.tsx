@@ -17,7 +17,7 @@ const board = [
     tier: 'Kepala Departemen',
     icon: Shield,
     members: [
-      { name: 'Ahmad Ihsan Maulana', position: 'ketua departemen research & technology', initials: 'AM' },
+      { name: 'Ahmad Ihsan Maulana', position: 'ketua departemen Ristek', initials: 'AM' },
       { name: 'Syahidah Asma Wardana', position: 'ketua departemen Creative Branding', initials: 'SW' },
       { name: 'Saskia Ananda Putri', position: 'ketua departemen Unity', initials: 'SP' },
       { name: 'Bagas Heningswara', position: 'ketua departemen Edusion', initials: 'BH' },
@@ -84,7 +84,7 @@ export default function StrukturSection() {
         <div className="text-center mt-12">
           <p className="text-muted text-xs flex items-center justify-center gap-2">
             <Users size={14} className="text-accent" />
-            Struktur resmi kepengurusan ARTESION Periode 2025/2026
+            Struktur resmi kepengurusan ARTESION Periode 2024/2025
           </p>
         </div>
       </div>

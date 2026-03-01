@@ -5,6 +5,7 @@ import DepartemenPreview from "@/components/sections/DepartemenPreview";
 import StrukturSection from "@/components/sections/StrukturSection";
 import LatestBlogSection from "@/components/sections/LatestBlogSection";
 
+
 export default function HomePage() {
   return (
     <>

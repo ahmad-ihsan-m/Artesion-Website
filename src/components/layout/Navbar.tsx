@@ -11,7 +11,6 @@ const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'Departemen', href: '/departemen' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Materi', href: '/materi' },
 ];
 
 export default function Navbar() {
@@ -30,18 +29,18 @@ export default function Navbar() {
   }, [pathname]);
 
   return (
-    <nav className={cn('fixed top-0 left-0 right-0 z-50 transition-all duration-300', scrolled ? 'bg-[#0B0E14]/90 backdrop-blur-xl border-b border-[rgba(114,160,193,0.15)] shadow-[0_4px_24px_rgba(0,0,0,0.4)]' : 'bg-transparent')}>
+    <nav className={cn('fixed top-0 left-0 right-0 z-50 transition-all duration-300', scrolled ? 'bg-[#0B0E14]/90 backdrop-blur-xl border-b border-border/50 shadow-lg' : 'bg-transparent')}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-24">
+        {/* TINGGI DIUBAH: h-16 (64px) dan lg:h-20 (80px) */}
+        <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo Artesion */}
           <Link href="/" className="flex items-center gap-3 group">
-            {/* Ukuran diperbesar ke w-14 h-14 */}
-            <div className="relative w-16 h-16 flex items-center justify-center transition-all group-hover:scale-105">
-              <Image src="/LOGO_ARTESION.png" alt="Logo Artesion" width={104} height={104} className="object-contain" priority />
+            <div className="relative w-12 h-12 lg:w-14 lg:h-14 flex items-center justify-center transition-all group-hover:scale-105">
+              <Image src="/LOGO_ARTESION.png" alt="Logo Artesion" width={56} height={56} className="object-contain" priority />
             </div>
             <div className="hidden sm:block">
-              <p className="font-heading font-bold text-white text-base leading-tight tracking-tight">ARTESION</p>
-              <p className="text-[11px] text-[#72A0C1] leading-tight tracking-widest uppercase font-medium">Student Association</p>
+              <p className="font-heading font-bold text-white text-base leading-tight tracking-tight uppercase">Artesion</p>
+              <p className="text-[10px] text-accent leading-tight tracking-widest uppercase font-semibold">IPB University</p>
             </div>
           </Link>
 
@@ -51,28 +50,22 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={cn(
-                  'relative px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200',
-                  pathname === link.href ? 'text-[#72A0C1] bg-[rgba(114,160,193,0.1)]' : 'text-[#9CA3AF] hover:text-white hover:bg-[rgba(255,255,255,0.05)]',
-                )}
+                className={cn('relative px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200', pathname === link.href ? 'text-accent bg-accent/10' : 'text-muted hover:text-white hover:bg-white/5')}
               >
                 {link.label}
-                {pathname === link.href && <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#72A0C1]" />}
+                {pathname === link.href && <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent" />}
               </Link>
             ))}
           </div>
 
-          {/* Login Button + Mobile Toggle */}
+          {/* Login Button */}
           <div className="flex items-center gap-3">
-            <Link
-              href="/login"
-              className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-[rgba(114,160,193,0.3)] text-[#72A0C1] hover:bg-[rgba(114,160,193,0.1)] hover:border-[#72A0C1] hover:shadow-[0_0_16px_rgba(114,160,193,0.2)] transition-all"
-            >
+            <Link href="/login" className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-accent/30 text-accent hover:bg-accent/10 hover:border-accent transition-all">
               <LogIn size={15} />
-              <span>Login Pengurus</span>
+              <span>Login</span>
             </Link>
 
-            <button className="lg:hidden p-2 rounded-lg text-[#9CA3AF] hover:text-white hover:bg-[rgba(255,255,255,0.05)] transition-all" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu">
+            <button className="lg:hidden p-2 rounded-lg text-muted hover:text-white" onClick={() => setIsOpen(!isOpen)}>
               {isOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
@@ -80,24 +73,17 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Menu */}
-      <div className={cn('lg:hidden overflow-hidden transition-all duration-300 border-t border-[rgba(114,160,193,0.1)]', isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0')}>
+      <div className={cn('lg:hidden overflow-hidden transition-all duration-300 border-t border-border/50', isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0')}>
         <div className="bg-[#0B0E14]/95 backdrop-blur-xl px-4 py-4 space-y-1">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={cn(
-                'flex items-center px-4 py-3 rounded-lg text-sm font-medium transition-all',
-                pathname === link.href ? 'text-[#72A0C1] bg-[rgba(114,160,193,0.1)]' : 'text-[#9CA3AF] hover:text-white hover:bg-[rgba(255,255,255,0.05)]',
-              )}
+              className={cn('flex items-center px-4 py-3 rounded-lg text-sm font-medium transition-all', pathname === link.href ? 'text-accent bg-accent/10' : 'text-muted hover:text-white hover:bg-white/5')}
             >
               {link.label}
             </Link>
           ))}
-          <Link href="/login" className="flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-medium text-[#72A0C1] border border-[rgba(114,160,193,0.3)] hover:bg-[rgba(114,160,193,0.1)] transition-all mt-2">
-            <LogIn size={15} />
-            <span>Login Pengurus</span>
-          </Link>
         </div>
       </div>
     </nav>

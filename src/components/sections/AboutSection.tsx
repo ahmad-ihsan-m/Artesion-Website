@@ -41,11 +41,9 @@ export default function AboutSection() {
               Satu visi, <span className="gradient-text">ekosistem inovasi</span>
             </h3>
             <p className="text-[#9CA3AF] leading-relaxed mb-4">
-              Artesion (Artificial Intelligence Student Association) adalah organisasi kemahasiswaan yang berfokus pada pengembangan potensi mahasiswa di bidang kecerdasan buatan dan teknologi masa depan.
+              Artesion <span className="text-accent font-medium">Artificial Intelligence Student Association</span> adalah organisasi kemahasiswaan yang berfokus pada pengembangan potensi mahasiswa di bidang kecerdasan buatan dan teknologi masa depan.
             </p>
-            <p className="text-[#9CA3AF] leading-relaxed mb-6">
-              Berdasarkan draf kepengurusan terbaru, kami bergerak dengan dukungan 6 divisi fungsional dan lebih dari 40 pengurus berdedikasi untuk menciptakan wadah belajar yang adaptif dan solutif.
-            </p>
+            <p className="text-[#9CA3AF] leading-relaxed mb-6">Wadah sinergi potensi mahasiswa Kecerdasan Buatan IPB University dan teknologi untuk menciptakan inovasi masa depan.</p>
 
             <div className="flex flex-wrap gap-3">
               {['Periode 2025/2026', '5 Divisi Utama', '30+ Pengurus', 'AI Driven'].map((tag) => (

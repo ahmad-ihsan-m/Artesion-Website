@@ -1,151 +1,174 @@
-import { Metadata } from "next";
-import { Code2, Palette, Megaphone, Users, BookOpen, Globe, Trophy, Wrench, Zap, Mail } from "lucide-react";
-import { MOCK_DEPARTMENTS } from "@/lib/mock-data";
+'use client';
 
-export const metadata: Metadata = {
-  title: "Departemen",
-  description: "Struktur departemen dan kepengurusan HIMA IF Telkom University",
-};
+import { Microscope, Palette, Users, BookOpen, Shield, Heart, Coins } from 'lucide-react';
 
-const iconMap: Record<string, React.ElementType> = {
-  Users, Megaphone, Palette, BookOpen, Trophy, Globe, Wrench, Zap, Code2,
-};
-
-const memberRoles = {
-  "PSDM": ["Kepala Departemen", "Wakil Kadep", "Staff Pelatihan", "Staff Event", "Staff Pengembangan"],
-  "Humas": ["Kepala Departemen", "Wakil Kadep", "Staff Media", "Staff Kerjasama"],
-  "Kominfo": ["Kepala Departemen", "Wakil Kadep", "Staff Desain", "Staff Sosmed", "Staff Web"],
-  "Akademik": ["Kepala Departemen", "Wakil Kadep", "Staff Tutoring", "Staff Kurikulum"],
-  "Kesma": ["Kepala Departemen", "Wakil Kadep", "Staff Beasiswa", "Staff Kesehatan"],
-  "Hublu": ["Kepala Departemen", "Wakil Kadep", "Staff Eksternal", "Staff Networking"],
-  "Riset & Tek": ["Kepala Departemen", "Wakil Kadep", "Staff Riset", "Staff Teknologi", "Staff Inovasi"],
-  "Kewirausahaan": ["Kepala Departemen", "Wakil Kadep", "Staff Inkubasi", "Staff Marketing"],
-};
+const DEPARTMENTS = [
+  {
+    id: '1',
+    name: 'BPH',
+    slug: 'bph',
+    full: 'Badan Pengurus Harian',
+    description: 'Inti penggerak organisasi yang bertanggung jawab atas manajemen administratif, keuangan, dan arah kebijakan strategis Artesion.',
+    color: '#72A0C1',
+    icon: Shield,
+    members: [
+      { name: 'Irgi Setiawan', role: 'Ketua Himpunan' },
+      { name: 'Muhammad Fathan', role: 'Wakil Ketua Himpunan' },
+      { name: 'Aqila Begum Fahm Ara', role: 'Sekretaris Umum 1' },
+      { name: 'Widya Aulianti', role: 'Sekretaris Umum 2' },
+      { name: 'Aqilah Callysta Abygail Febyan', role: 'Bendahara Umum 1' },
+      { name: 'Rachel Rehoboth Lumbantobing', role: 'Bendahara Umum 2' },
+    ],
+  },
+  {
+    id: '2',
+    name: 'Ristek',
+    slug: 'ristek',
+    full: 'Riset & Teknologi',
+    description: 'Departemen yang berfokus pada pengembangan riset kecerdasan buatan, inovasi teknologi, dan penyediaan wawasan teknis bagi mahasiswa AI.',
+    color: '#72A0C1',
+    icon: Microscope,
+    members: [
+      { name: 'Ahmad Ihsan Maulana', role: 'Ketua Departemen' },
+      { name: 'Ayunda Nugraheni Khoerunnisa', role: 'Sekretaris & Bendahara' },
+      { name: 'Razka Rafa Ramadhan', role: 'Staff Divisi Data Research Squad' },
+      { name: 'Carlos Jeffrin Joshua', role: 'Staff Divisi Tech Insight' },
+      { name: 'Jibril Alhafidz', role: 'Staff Divisi Inovasion' },
+    ],
+  },
+  {
+    id: '3',
+    name: 'Creative',
+    slug: 'creative-branding',
+    full: 'Creative Branding',
+    description: 'Bertanggung jawab atas visual identity Artesion, pengelolaan media sosial, serta produksi konten kreatif yang edukatif dan menarik.',
+    color: '#9BBFDB',
+    icon: Palette,
+    members: [
+      { name: 'Syahidah Asma Wardana', role: 'Ketua Departemen' },
+      { name: 'Fathiyya Fitriani Refananda', role: 'Sekretaris & Bendahara' },
+      { name: 'Ghafara Putri Fitrian', role: 'Staff Divisi Art-Feed' },
+      { name: 'Siti Fayza Kamila', role: 'Staff Divisi Visual Identity Launch' },
+      { name: 'Shabrina Ramadhani Kireina Jasmine', role: 'Staff Divisi Momentum' },
+    ],
+  },
+  {
+    id: '4',
+    name: 'Unity',
+    slug: 'unity',
+    full: 'Sinergi & Hubungan',
+    description: 'Menjalin hubungan strategis dengan pihak eksternal serta membangun kolaborasi yang inklusif antar angkatan di internal Artesion.',
+    color: '#9BBFDB',
+    icon: Users,
+    members: [
+      { name: 'Saskia Ananda Putri', role: 'Ketua Departemen' },
+      { name: 'Athaya Nasywa', role: 'Sekretaris & Bendahara' },
+      { name: 'Abiyyurasiddhiya Ghulmy Pamungkas', role: 'Staff Departemen' },
+      { name: 'Raffi Putra Berlian', role: 'Staff Departemen' },
+      { name: 'Chelsea Mayren Natashya', role: 'Staff Departemen' },
+      { name: 'Nayla Shifa Aurelia', role: 'Staff Departemen' },
+    ],
+  },
+  {
+    id: '5',
+    name: 'Edusion',
+    slug: 'edusion',
+    full: 'Edukasi & Literasi',
+    description: 'Pilar utama dalam pengembangan kompetensi akademik dan literasi AI melalui program pelatihan, mentoring, dan penyediaan materi belajar.',
+    color: '#72A0C1',
+    icon: BookOpen,
+    members: [
+      { name: 'Bagas Heningswara', role: 'Ketua Departemen' },
+      { name: 'Revana Ivanti Indriani', role: 'Sekretaris & Bendahara' },
+      { name: 'Syalwa Syaidah', role: 'Staff Divisi' },
+      { name: 'Siti Khodijah Nailah', role: 'Staff Divisi' },
+      { name: 'Arifah Talitha Zahra', role: 'Staff Divisi Momentum' },
+    ],
+  },
+  {
+    id: '6',
+    name: 'Fund',
+    slug: 'fund',
+    full: 'Fundraising & Partnership',
+    description: 'Bertanggung jawab atas pengelolaan dana usaha organisasi serta membangun kemitraan strategis untuk mendukung finansial program kerja.',
+    color: '#9BBFDB',
+    icon: Coins,
+    members: [
+      { name: 'Muhammad Abrar Anggoro Putra', role: 'Ketua Departemen' },
+      { name: 'Danish Hafid Wibisono', role: 'Sekretaris & Bendahara' },
+      { name: 'Muhammad Ridho Dwi Kuncoro', role: 'Staff Departemen' },
+      { name: 'Dhirendra Abisatya Arundaya', role: 'Staff Departemen' },
+      { name: 'Thogianna Anggitouli Metanoia Sinaga', role: 'Staff Departemen' },
+    ],
+  },
+];
 
 export default function DepartemenPage() {
   return (
-    <div className="min-h-screen pt-20">
+    <div className="min-h-screen pt-16 lg:pt-20 bg-background text-foreground">
       {/* Header */}
-      <div className="relative py-16 border-b border-[rgba(114,160,193,0.1)]">
-        <div className="absolute inset-0 bg-grid opacity-30" />
+      <div className="relative py-12 lg:py-20 border-b border-border/50">
+        <div className="absolute inset-0 bg-grid opacity-20" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="inline-block text-xs font-semibold text-[#72A0C1] tracking-widest uppercase mb-3">
-            Struktur Organisasi
-          </span>
-          <h1 className="font-heading font-bold text-4xl sm:text-5xl text-white mb-4">
-            Departemen HIMA IF
-          </h1>
-          <p className="text-[#9CA3AF] max-w-xl mx-auto">
-            8 departemen fungsional yang bersinergi untuk menjalankan program kerja HIMA IF Telkom University.
-          </p>
+          <span className="inline-block text-[10px] lg:text-xs font-semibold text-accent tracking-widest uppercase mb-3">Organization Structure</span>
+          <h1 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-white mb-4 italic">Departemen ARTESION</h1>
+          <p className="text-muted text-sm lg:text-base max-w-2xl mx-auto leading-relaxed">Sinergi antar divisi untuk membangun masa depan teknologi AI yang inklusif dan berdampak.</p>
         </div>
       </div>
 
-      {/* Quick Nav */}
-      <div className="border-b border-[rgba(114,160,193,0.1)] sticky top-16 lg:top-20 z-30 bg-[#0B0E14]/95 backdrop-blur">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex gap-1 overflow-x-auto py-3 scrollbar-hide">
-            {MOCK_DEPARTMENTS.map((dept) => (
-              <a
-                key={dept.id}
-                href={`#${dept.slug}`}
-                className="flex-shrink-0 px-4 py-1.5 rounded-lg text-xs font-medium text-[#6B7280] hover:text-[#72A0C1] hover:bg-[rgba(114,160,193,0.08)] transition-all"
-              >
-                {dept.name}
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
-        {MOCK_DEPARTMENTS.map((dept, i) => {
-          const Icon = iconMap[dept.icon] ?? Users;
-          const roles = memberRoles[dept.name as keyof typeof memberRoles] ?? [];
+      {/* Departments List */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 space-y-12 lg:space-y-16">
+        {DEPARTMENTS.map((dept, i) => {
+          const Icon = dept.icon;
           const isEven = i % 2 === 0;
 
           return (
             <div
               key={dept.id}
               id={dept.slug}
-              className="glass-card rounded-3xl p-8 lg:p-10 relative overflow-hidden scroll-mt-32"
+              className="group relative p-5 lg:p-10 rounded-2xl lg:rounded-[32px] border border-border bg-white/[0.01] hover:bg-white/[0.03] transition-all duration-500 scroll-mt-24 lg:scroll-mt-32 overflow-hidden shadow-2xl shadow-black/40"
             >
-              {/* Background decoration */}
-              <div
-                className="absolute top-0 right-0 w-64 h-64 rounded-full blur-[80px] opacity-40"
-                style={{ background: `${dept.color}08` }}
-              />
+              {/* Background Glow */}
+              <div className="absolute top-0 right-0 w-64 lg:w-80 h-64 lg:h-80 rounded-full blur-[80px] lg:blur-[100px] opacity-10 transition-opacity group-hover:opacity-20 pointer-events-none" style={{ background: dept.color }} />
 
-              <div className={`relative grid lg:grid-cols-2 gap-8 items-start ${!isEven ? "lg:grid-flow-dense" : ""}`}>
-                {/* Info */}
-                <div className={!isEven ? "lg:col-start-2" : ""}>
+              <div className={`relative grid lg:grid-cols-2 gap-8 items-start ${!isEven ? 'lg:grid-flow-dense' : ''}`}>
+                {/* Info Section */}
+                <div className={!isEven ? 'lg:col-start-2' : ''}>
                   <div className="flex items-center gap-4 mb-5">
                     <div
-                      className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg"
-                      style={{ background: `${dept.color}18`, border: `1px solid ${dept.color}33` }}
+                      className="w-12 h-12 lg:w-14 lg:h-14 rounded-xl lg:rounded-2xl flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 shrink-0"
+                      style={{ background: `${dept.color}15`, border: `1px solid ${dept.color}30` }}
                     >
-                      <Icon size={24} style={{ color: dept.color }} />
+                      <Icon size={20} className="lg:w-6 lg:h-6" style={{ color: dept.color }} />
                     </div>
                     <div>
-                      <div className="flex items-center gap-2">
-                        <h2 className="font-heading font-bold text-2xl text-white">{dept.name}</h2>
-                        <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: `${dept.color}18`, color: dept.color, border: `1px solid ${dept.color}30` }}>
-                          {dept.member_count} anggota
-                        </span>
-                      </div>
-                      <p className="text-[#6B7280] text-sm">{dept.description.slice(0, 40)}...</p>
+                      <h2 className="font-heading font-bold text-xl lg:text-2xl text-white mb-0.5">{dept.name}</h2>
+                      <p className="text-accent text-[9px] lg:text-[10px] font-bold uppercase tracking-widest">{dept.full}</p>
                     </div>
                   </div>
 
-                  <p className="text-[#9CA3AF] leading-relaxed mb-6">{dept.description}</p>
-
-                  {/* Head */}
-                  <div className="flex items-center gap-3 p-4 rounded-xl bg-[rgba(114,160,193,0.05)] border border-[rgba(114,160,193,0.1)] mb-5">
-                    <div
-                      className="w-10 h-10 rounded-xl flex items-center justify-center text-white text-sm font-bold flex-shrink-0"
-                      style={{ background: `linear-gradient(135deg, ${dept.color}, #4a7fa5)` }}
-                    >
-                      {dept.head_name.charAt(0)}
-                    </div>
-                    <div>
-                      <p className="text-white text-sm font-semibold">{dept.head_name}</p>
-                      <p className="text-[#6B7280] text-xs">Kepala Departemen {dept.name}</p>
-                    </div>
-                  </div>
-
-                  <a
-                    href={`mailto:dept.${dept.slug}@hima-if.ac.id`}
-                    className="inline-flex items-center gap-2 text-sm text-[#72A0C1] hover:text-white transition-colors"
-                  >
-                    <Mail size={14} />
-                    dept.{dept.slug}@hima-if.ac.id
-                  </a>
+                  <p className="text-muted leading-relaxed text-sm lg:text-base max-w-md">{dept.description}</p>
                 </div>
 
-                {/* Structure */}
-                <div className={!isEven ? "lg:col-start-1 lg:row-start-1" : ""}>
-                  <h3 className="font-heading font-semibold text-white text-sm mb-4 flex items-center gap-2">
-                    <span className="w-1 h-4 rounded-full" style={{ background: dept.color }} />
-                    Struktur Tim
-                  </h3>
-                  <div className="space-y-2">
-                    {roles.map((role, j) => (
-                      <div
-                        key={role}
-                        className="flex items-center gap-3 p-3 rounded-xl bg-[rgba(255,255,255,0.02)] border border-[rgba(114,160,193,0.06)] hover:border-[rgba(114,160,193,0.15)] transition-all group"
-                      >
-                        <div
-                          className="w-1.5 h-1.5 rounded-full flex-shrink-0"
-                          style={{ background: j === 0 ? dept.color : j === 1 ? `${dept.color}99` : `${dept.color}44` }}
-                        />
-                        <span className="text-sm text-[#9CA3AF] group-hover:text-[#D1D5DB] transition-colors">{role}</span>
-                        {j === 0 && (
-                          <span className="ml-auto text-[10px] font-semibold px-2 py-0.5 rounded-full" style={{ background: `${dept.color}18`, color: dept.color }}>
-                            Ketua
-                          </span>
-                        )}
-                      </div>
-                    ))}
+                {/* Team Composition Section */}
+                <div className={!isEven ? 'lg:col-start-1 lg:row-start-1' : ''}>
+                  <div className="bg-background/40 p-5 lg:p-6 rounded-xl lg:rounded-2xl border border-border">
+                    <h3 className="font-heading font-bold text-white text-[10px] lg:text-[11px] mb-4 lg:mb-5 flex items-center gap-2 uppercase tracking-wider">
+                      <span className="w-1 h-3 lg:h-4 rounded-full" style={{ background: dept.color }} />
+                      Komposisi Tim
+                    </h3>
+                    <div className="space-y-2">
+                      {dept.members.map((member, j) => (
+                        <div key={j} className="flex items-center gap-3 p-2.5 lg:p-3 rounded-lg lg:rounded-xl bg-white/[0.02] border border-transparent hover:border-border hover:bg-white/[0.04] transition-all group/role">
+                          <div className="w-1 h-1 lg:w-1.5 lg:h-1.5 rounded-full shrink-0" style={{ background: j === 0 ? dept.color : `${dept.color}30` }} />
+                          {/* FLEX WRAP DI SINI: Penting supaya nama panjang gak nabrak jabatan di HP */}
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between w-full gap-0.5 sm:gap-2">
+                            <span className="text-xs lg:text-sm font-medium text-white group-hover/role:text-accent transition-colors leading-tight">{member.name}</span>
+                            <span className="text-[8px] lg:text-[9px] uppercase tracking-wider text-muted font-medium shrink-0">{member.role}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>

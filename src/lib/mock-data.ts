@@ -1,205 +1,129 @@
-import { BlogPost, Materi, Department } from "@/types";
+import { BlogPost, Materi, Department } from '@/types';
 
 export const MOCK_POSTS: BlogPost[] = [
   {
-    id: "1",
-    title: "Workshop Web Development: Mengenal Next.js 15 dan App Router",
-    slug: "workshop-nextjs-2024",
-    excerpt: "HIMA IF mengadakan workshop intensif Next.js yang dihadiri lebih dari 100 peserta dari berbagai angkatan.",
+    id: '1',
+    title: 'Workshop AI Research: Implementasi LLM untuk Mahasiswa Baru',
+    slug: 'workshop-ai-research-2026',
+    excerpt: 'Departemen Ristek Artesion mengadakan workshop intensif mengenai Large Language Models yang dihadiri mahasiswa AI angkatan 61.',
     content: `
-## Latar Belakang
+## Inovasi di Ujung Jari
 
-Workshop ini diadakan sebagai bagian dari program kerja Departemen PSDM untuk meningkatkan kompetensi teknis anggota HIMA IF dalam pengembangan web modern.
+Workshop ini merupakan inisiatif Departemen Riset & Teknologi (Ristek) untuk memperkenalkan ekosistem AI modern kepada anggota baru Artesion.
 
-## Materi yang Dibahas
+## Materi Inti
 
-Dalam workshop ini, peserta mendapatkan pembekalan:
+Peserta mempelajari beberapa pilar utama:
+1. **Prompt Engineering** - Teknik optimasi instruksi AI.
+2. **Retrieval Augmented Generation (RAG)** - Menghubungkan LLM dengan data privat.
+3. **Python for AI** - Dasar-dasar library PyTorch dan TensorFlow.
 
-1. **Next.js 15 App Router** - Arsitektur terbaru dari Next.js dengan Server Components
-2. **TypeScript Fundamentals** - Penulisan kode yang type-safe
-3. **Tailwind CSS** - Styling utility-first yang modern
-4. **Deployment ke Vercel** - CI/CD pipeline untuk aplikasi production
-
-## Highlight Acara
-
-Acara berlangsung selama dua hari penuh dengan format workshop hands-on. Setiap peserta langsung mempraktikkan materi dengan membangun proyek mini berupa website portofolio personal.
-
-> "Workshop ini membuka wawasan saya tentang pengembangan web modern. Next.js App Router benar-benar mengubah cara kita membangun aplikasi web." — Peserta Workshop
-
-## Kesimpulan
-
-Workshop ini merupakan salah satu program kerja terbaik yang berhasil meningkatkan antusiasme anggota dalam dunia pengembangan web.
+> "AI bukan menggantikan manusia, tapi manusia yang menggunakan AI akan menggantikan mereka yang tidak menggunakannya." — Ahmad Ihsan Maulana, Ketua Ristek
     `,
     cover_image: null,
-    author_name: "Tim PSDM HIMA IF",
+    author_name: 'Tim Ristek Artesion',
     author_avatar: null,
-    category: "Event",
-    tags: ["nextjs", "webdev", "workshop"],
+    category: 'Riset AI',
+    tags: ['AI', 'Research', 'LLM'],
     published: true,
-    created_at: "2024-11-15T10:00:00Z",
-    updated_at: "2024-11-15T10:00:00Z",
+    created_at: '2026-02-15T10:00:00Z',
+    updated_at: '2026-02-15T10:00:00Z',
   },
   {
-    id: "2",
-    title: "Panduan Lengkap Persiapan Internship di Perusahaan Teknologi",
-    slug: "panduan-internship-tech",
-    excerpt: "Dari CV hingga technical interview, tips komprehensif dari alumni HIMA IF yang sudah berpengalaman.",
+    id: '2',
+    title: 'Roadmap Menjadi Full-stack Developer di Tahun 2026',
+    slug: 'roadmap-fullstack-2026',
+    excerpt: 'Panduan lengkap penguasaan teknologi frontend dan backend menggunakan ekosistem Next.js, TypeScript, dan PostgreSQL.',
     content: `
-## Mengapa Internship Penting?
+## Mengapa Full-stack?
 
-Internship adalah jembatan antara dunia akademik dan dunia kerja nyata. Bagi mahasiswa Informatika, pengalaman magang di perusahaan teknologi bisa menjadi nilai tambah yang sangat signifikan.
+Menjadi Full-stack Developer memberikan fleksibilitas tinggi dalam membangun produk dari ide hingga tahap production secara mandiri.
 
-## Langkah-Langkah Persiapan
+## Tech Stack Rekomendasi
 
-### 1. Bangun Portfolio yang Kuat
-Pastikan kamu memiliki minimal 3 proyek yang bisa dikunjungi secara online. Gunakan GitHub untuk menampilkan kode-kode terbaikmu.
+1. **Frontend**: Next.js 15, Tailwind CSS, dan Framer Motion.
+2. **Backend**: Node.js dengan Server Actions atau ElysiaJS.
+3. **Database**: PostgreSQL dengan Prisma atau Drizzle ORM.
+4. **DevOps**: Docker dan Vercel/Biznet GIO untuk hosting.
 
-### 2. Kuasai Data Structure & Algorithm
-Sebagian besar perusahaan teknologi besar akan menguji kemampuan problem-solving melalui coding test. Platform seperti LeetCode dan HackerRank bisa membantumu berlatih.
-
-### 3. Pelajari Sistem Design Dasar
-Untuk posisi backend atau full-stack, pemahaman tentang database design, API design, dan scalability sangat penting.
-
-## Tips Interview
-
-- Lakukan riset mendalam tentang perusahaan yang dituju
-- Siapkan pertanyaan yang cerdas untuk interviewer
-- Latih communication skill dalam bahasa Inggris
-- Tunjukkan antusiasme dan keinginan belajar yang tinggi
+Fokuslah pada fundamental JavaScript/TypeScript sebelum masuk ke framework yang lebih kompleks.
     `,
     cover_image: null,
-    author_name: "Alumni HIMA IF",
+    author_name: 'Ihsan Maulana',
     author_avatar: null,
-    category: "Akademik",
-    tags: ["internship", "karir", "tips"],
+    category: 'Development',
+    tags: ['Fullstack', 'WebDev', 'Coding'],
     published: true,
-    created_at: "2024-11-10T09:00:00Z",
-    updated_at: "2024-11-10T09:00:00Z",
+    created_at: '2026-02-28T09:00:00Z',
+    updated_at: '2026-02-28T09:00:00Z',
   },
   {
-    id: "3",
-    title: "HIMA IF Raih Juara 1 Kompetisi UI/UX Nasional 2024",
-    slug: "juara-uiux-nasional-2024",
-    excerpt: "Tim mahasiswa Informatika berhasil membawa pulang piala pertama dalam ajang kompetisi desain UI/UX nasional.",
+    id: '3',
+    title: 'Artesion Raih Medali Emas di Pekan Ilmiah Mahasiswa 2026',
+    slug: 'artesion-pimnas-2026',
+    excerpt: 'Kolaborasi departemen Ristek dan Edusion berhasil membuahkan hasil manis di kancah nasional.',
     content: `
-## Pencapaian Luar Biasa
+## Kebanggaan Keluarga AI
 
-Tim HIMA IF yang terdiri dari tiga mahasiswa Informatika berhasil meraih Juara 1 dalam kompetisi UI/UX Design Challenge 2024 yang diikuti oleh lebih dari 200 tim dari seluruh Indonesia.
+Mahasiswa program studi AI IPB University kembali mengukir prestasi gemilang melalui riset sistem deteksi penyakit tanaman berbasis computer vision.
 
-## Tentang Kompetisi
-
-Kompetisi ini menantang peserta untuk merancang solusi digital untuk permasalahan nyata di bidang kesehatan. Tim HIMA IF mengajukan solusi berupa aplikasi pemantauan kesehatan mental khusus mahasiswa.
-
-## Solusi yang Diajukan
-
-Aplikasi bernama "MindSpace" ini dirancang dengan pendekatan:
-- **User-centered design** yang memperhatikan kebutuhan mahasiswa
-- **Gamifikasi** untuk meningkatkan engagement pengguna
-- **Accessibility** yang memastikan aplikasi bisa digunakan oleh semua kalangan
-
-## Pesan dari Tim
-
-"Kemenangan ini bukan hanya milik kami bertiga, tapi milik seluruh HIMA IF yang selalu mendukung. Semoga pencapaian ini menginspirasi teman-teman lain untuk terus berkarya."
+Pencapaian ini membuktikan bahwa sinergi riset dan edukasi di internal Artesion berjalan dengan sangat baik.
     `,
     cover_image: null,
-    author_name: "Tim Humas",
+    author_name: 'Tim Humas Unity',
     author_avatar: null,
-    category: "Prestasi",
-    tags: ["prestasi", "uiux", "kompetisi"],
+    category: 'Prestasi',
+    tags: ['PIMNAS', 'AI', 'Prestasi'],
     published: true,
-    created_at: "2024-11-05T14:00:00Z",
-    updated_at: "2024-11-05T14:00:00Z",
+    created_at: '2026-01-20T14:00:00Z',
+    updated_at: '2026-01-20T14:00:00Z',
   },
 ];
 
 export const MOCK_MATERI: Materi[] = [
   {
-    id: "1",
-    title: "Slide Kuliah Algoritma & Struktur Data — Pertemuan 1-7",
-    description: "Materi lengkap dari pertemuan 1 hingga 7 mencakup array, linked list, stack, queue, dan tree.",
-    file_url: "#",
-    file_type: "pdf",
-    file_size: "4.2 MB",
-    department: "Akademik",
-    category: "Algoritma & Struktur Data",
-    uploader_name: "Admin Akademik",
-    download_count: 342,
-    created_at: "2024-10-20T08:00:00Z",
+    id: '1',
+    title: 'Modul Dasar Kalkulus untuk AI',
+    description: 'Materi dasar turunan dan integral yang diaplikasikan pada algoritma Gradient Descent.',
+    file_url: '#',
+    file_type: 'pdf',
+    file_size: '3.5 MB',
+    department: 'Edusion',
+    category: 'Akademik',
+    uploader_name: 'Bagas Heningswara',
+    download_count: 156,
+    created_at: '2026-02-10T08:00:00Z',
   },
   {
-    id: "2",
-    title: "Catatan Sistem Operasi — Ringkasan Chapter 1-5",
-    description: "Ringkasan materi sistem operasi mulai dari proses manajemen, memori, hingga file system.",
-    file_url: "#",
-    file_type: "pdf",
-    file_size: "2.8 MB",
-    department: "Akademik",
-    category: "Sistem Operasi",
-    uploader_name: "Admin Akademik",
-    download_count: 215,
-    created_at: "2024-10-18T08:00:00Z",
-  },
-  {
-    id: "3",
-    title: "Template Proposal Program Kerja HIMA IF",
-    description: "Template resmi untuk pengajuan proposal kegiatan dan program kerja departemen.",
-    file_url: "#",
-    file_type: "doc",
-    file_size: "156 KB",
-    department: "Organisasi",
-    category: "Administrasi",
-    uploader_name: "Sekretaris Umum",
-    download_count: 98,
-    created_at: "2024-10-15T08:00:00Z",
-  },
-  {
-    id: "4",
-    title: "Slide Basis Data — Entity Relationship Diagram",
-    description: "Materi lengkap ERD, normalisasi database, dan SQL advanced queries.",
-    file_url: "#",
-    file_type: "ppt",
-    file_size: "6.1 MB",
-    department: "Akademik",
-    category: "Basis Data",
-    uploader_name: "Admin Akademik",
-    download_count: 287,
-    created_at: "2024-10-12T08:00:00Z",
-  },
-  {
-    id: "5",
-    title: "Panduan Lengkap Git & GitHub untuk Mahasiswa",
-    description: "Dari git init hingga pull request, panduan praktis version control untuk proyek kuliah.",
-    file_url: "#",
-    file_type: "pdf",
-    file_size: "3.5 MB",
-    department: "Riset & Teknologi",
-    category: "Tools & Development",
-    uploader_name: "Kadep Riset & Tek",
-    download_count: 456,
-    created_at: "2024-10-10T08:00:00Z",
-  },
-  {
-    id: "6",
-    title: "Laporan Pertanggungjawaban HIMA IF 2023/2024",
-    description: "LPJ resmi kepengurusan HIMA IF periode 2023/2024 mencakup semua program kerja.",
-    file_url: "#",
-    file_type: "pdf",
-    file_size: "8.9 MB",
-    department: "Organisasi",
-    category: "Laporan Resmi",
-    uploader_name: "Sekretaris Umum",
-    download_count: 134,
-    created_at: "2024-09-30T08:00:00Z",
+    id: '2',
+    title: 'Panduan Riset Machine Learning',
+    description: 'Langkah-langkah menyusun dataset dan melakukan validasi model AI.',
+    file_url: '#',
+    file_type: 'pdf',
+    file_size: '5.2 MB',
+    department: 'Riset & Teknologi',
+    category: 'Riset AI',
+    uploader_name: 'Ahmad Ihsan Maulana',
+    download_count: 210,
+    created_at: '2026-02-12T08:00:00Z',
   },
 ];
 
 export const MOCK_DEPARTMENTS: Department[] = [
-  { id: "1", name: "PSDM", slug: "psdm", description: "Pengembangan Sumber Daya Manusia bertanggung jawab atas program pelatihan, workshop, dan pengembangan kompetensi anggota HIMA IF.", icon: "Users", color: "#72A0C1", head_name: "Farhan Akbar", member_count: 12 },
-  { id: "2", name: "Humas", slug: "humas", description: "Hubungan Masyarakat mengelola komunikasi eksternal, kerjasama, dan representasi HIMA IF kepada pihak luar.", icon: "Megaphone", color: "#9BBFDB", head_name: "Dewi Lestari", member_count: 10 },
-  { id: "3", name: "Kominfo", slug: "kominfo", description: "Komunikasi & Informatika mengelola media sosial, desain grafis, dan publikasi konten digital HIMA IF.", icon: "Palette", color: "#72A0C1", head_name: "Reza Maulana", member_count: 14 },
-  { id: "4", name: "Akademik", slug: "akademik", description: "Departemen Akademik mendukung kebutuhan studi anggota melalui bimbingan belajar, sharing materi, dan diskusi akademik.", icon: "BookOpen", color: "#9BBFDB", head_name: "Nadia Safitri", member_count: 11 },
-  { id: "5", name: "Kesma", slug: "kesma", description: "Kesejahteraan Mahasiswa mengelola program beasiswa, kesehatan, dan kesejahteraan seluruh anggota HIMA IF.", icon: "Trophy", color: "#72A0C1", head_name: "Irfan Hakim", member_count: 9 },
-  { id: "6", name: "Hublu", slug: "hublu", description: "Hubungan Luar menjalin kerjasama dan relasi strategis dengan organisasi, institusi, dan komunitas di luar kampus.", icon: "Globe", color: "#9BBFDB", head_name: "Layla Amara", member_count: 8 },
-  { id: "7", name: "Riset & Tek", slug: "riset-tek", description: "Riset & Teknologi mendorong inovasi melalui penelitian, hackathon, dan pengembangan proyek teknologi mahasiswa.", icon: "Wrench", color: "#72A0C1", head_name: "Dimas Setiawan", member_count: 13 },
-  { id: "8", name: "Kewirausahaan", slug: "kewirausahaan", description: "Departemen Kewirausahaan memfasilitasi program inkubasi bisnis dan pengembangan jiwa wirausaha mahasiswa.", icon: "Zap", color: "#9BBFDB", head_name: "Cindy Permata", member_count: 10 },
+  { id: '1', name: 'BPH', slug: 'bph', description: 'Pusat manajemen strategis, administrasi, dan kebijakan organisasi.', icon: 'Shield', color: '#72A0C1', head_name: 'Irgi Setiawan', member_count: 6 },
+  {
+    id: '2',
+    name: 'Ristek',
+    slug: 'ristek',
+    description: 'Departemen yang berfokus pada pengembangan riset kecerdasan buatan dan inovasi teknologi.',
+    icon: 'Microscope',
+    color: '#72A0C1',
+    head_name: 'Ahmad Ihsan Maulana',
+    member_count: 5,
+  },
+  { id: '3', name: 'Creative', slug: 'creative', description: 'Pengelola identitas visual dan konten kreatif media sosial Artesion.', icon: 'Palette', color: '#9BBFDB', head_name: 'Syahidah Asma Wardana', member_count: 5 },
+  { id: '4', name: 'Edusion', slug: 'edusion', description: 'Pilar pengembangan akademik dan literasi AI bagi mahasiswa.', icon: 'BookOpen', color: '#72A0C1', head_name: 'Bagas Heningswara', member_count: 5 },
+  { id: '5', name: 'Unity', slug: 'unity', description: 'Membangun hubungan internal antar angkatan dan relasi eksternal.', icon: 'Users', color: '#9BBFDB', head_name: 'Saskia Ananda Putri', member_count: 6 },
+  { id: '6', name: 'Internal', slug: 'internal', description: 'Manajemen personalia dan pengawasan kinerja internal organisasi.', icon: 'Heart', color: '#72A0C1', head_name: 'Wanda Amaliyah', member_count: 5 },
+  { id: '7', name: 'Fund', slug: 'fund', description: 'Pengelola dana usaha dan kemitraan strategis organisasi.', icon: 'Coins', color: '#9BBFDB', head_name: 'Muhammad Abrar Anggoro Putra', member_count: 5 },
 ];

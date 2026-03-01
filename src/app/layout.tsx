@@ -38,10 +38,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className="dark">
-      <body className={`${poppins.variable} ${outfit.variable} font-sans bg-[#0B0E14] text-[#E5E7EB] antialiased`}>
+    <html lang="id" className="dark scroll-smooth">
+      <body className={`${poppins.variable} ${outfit.variable} font-sans bg-[#0B0E14] text-[#E5E7EB] antialiased selection:bg-accent/30 selection:text-white`}>
+        {/* Navbar tetap melayang di paling atas layar */}
         <Navbar />
-        <main>{children}</main>
+
+        {/* PENYELAMAT: Tambahkan padding-top (pt) seukuran tinggi Navbar lo.
+          pt-16 (64px) untuk layar HP.
+          lg:pt-20 (80px) untuk layar Laptop/Desktop.
+        */}
+        <main className="pt-16 lg:pt-20 min-h-screen relative z-10 overflow-x-hidden">{children}</main>
+
         <Footer />
       </body>
     </html>
