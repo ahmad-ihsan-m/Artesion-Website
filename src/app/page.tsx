@@ -2,7 +2,6 @@ import HeroSection from "@/components/sections/HeroSection";
 import AboutSection from "@/components/sections/AboutSection";
 import VisiMisiSection from "@/components/sections/VisiMisiSection";
 import DepartemenPreview from "@/components/sections/DepartemenPreview";
-import StrukturSection from "@/components/sections/StrukturSection";
 import LatestBlogSection from "@/components/sections/LatestBlogSection";
 
 
@@ -13,7 +12,6 @@ export default function HomePage() {
       <AboutSection />
       <VisiMisiSection />
       <DepartemenPreview />
-      <StrukturSection />
       <LatestBlogSection />
     </>
   );

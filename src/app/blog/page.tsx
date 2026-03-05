@@ -1,23 +1,22 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { Clock, User, Sparkles } from 'lucide-react';
+import { Clock, User, Sparkles, Newspaper, Beaker, Trophy } from 'lucide-react';
 import { MOCK_POSTS } from '@/lib/mock-data';
 import { formatDate } from '@/lib/utils';
 
-// Metadata SEKARANG AMAN karena file ini jadi Server Component (tidak ada 'use client')
 export const metadata: Metadata = {
-  title: 'Blog & Wawasan AI',
-  description: 'Artikel, riset, dan berita terkini dari Himpunan Mahasiswa Kecerdasan Buatan IPB University',
+  title: 'Blog & News Artesion',
+  description: 'Portal berita resmi Artesion IPB University. Pusat rilis pers untuk Infosion, Compesion, Riset Teknologi, dan Prestasi Mahasiswa AI.',
 };
 
-const categories = ['Semua', 'Riset AI', 'Event', 'Prestasi', 'Akademik'];
+// Update kategori menjadi 4 pilar utama
+const categories = ['Semua', 'Infosion', 'Compesion', 'Riset', 'Prestasi'];
 
 const categoryColors: Record<string, string> = {
-  'Riset AI': '#72A0C1',
-  Event: '#9BBFDB',
-  Prestasi: '#c0a860',
-  Akademik: '#72A0C1',
-  AgriUX: '#9BBFDB',
+  Infosion: '#72A0C1', // Biru Artesion
+  Compesion: '#9BBFDB', 
+  Riset: '#c0a860',    // Aksen Emas/Teknologi
+  Prestasi: '#72A0C1', 
   default: '#72A0C1',
 };
 
@@ -28,33 +27,36 @@ export default function BlogPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Header */}
-      <div className="relative py-16 lg:py-24 border-b border-border/50 overflow-hidden">
-        <div className="absolute inset-0 bg-grid opacity-20" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accent/5 blur-[120px] rounded-full pointer-events-none" />
+      {/* Header - Press Release Style */}
+      <div className="relative py-16 lg:py-24 border-b border-white/5 overflow-hidden">
+        <div className="absolute inset-0 bg-grid opacity-10" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#72A0C1]/5 blur-[120px] rounded-full pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="inline-flex items-center gap-2 text-[10px] font-bold text-accent tracking-[0.2em] uppercase mb-4 px-3 py-1 rounded-full bg-accent/10 border border-accent/20">
-            <Sparkles size={10} />
-            Insight & Discovery
+          <span className="inline-flex items-center gap-2 text-[10px] font-bold text-[#72A0C1] tracking-[0.2em] uppercase mb-4 px-4 py-1.5 rounded-full bg-[#72A0C1]/10 border border-[#72A0C1]/20">
+            <Newspaper size={12} className="animate-pulse" />
+            Official Press Release Hub
           </span>
-          <h1 className="font-heading font-bold text-4xl sm:text-5xl text-white mb-4 tracking-tight">
-            Blog & Wawasan <span className="text-accent italic">AI</span>
+          <h1 className="font-heading font-black text-4xl sm:text-6xl text-white mb-6 tracking-tight">
+            Blog & News <span className="gradient-text">Artesion</span>
           </h1>
-          <p className="text-muted max-w-2xl mx-auto text-sm lg:text-base leading-relaxed">Eksplorasi artikel teknologi, berita kegiatan himpunan, dan wawasan terkini mengenai kecerdasan buatan dari keluarga besar Artesion.</p>
+          <p className="text-[#9CA3AF] max-w-3xl mx-auto text-sm lg:text-base leading-relaxed">
+            Pusat informasi resmi Artesion IPB University. Kanal publikasi untuk rilis edukasi <span className="text-white font-medium">Infosion</span>, 
+            pusat kompetisi <span className="text-white font-medium">Compesion</span>, dokumentasi <span className="text-white font-medium">Riset AI</span>, dan apresiasi <span className="text-white font-medium">Prestasi</span> Kabinet Sora.
+          </p>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        {/* Category Filter - Catatan: Karena ini Server Component, 
-            button ini sementara hanya visual. Kalau mau interaktif, 
-            bagian ini harus dipisah ke file komponen tersendiri. */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+        {/* News Filter */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-16">
           {categories.map((cat) => (
             <button
               key={cat}
-              className={`px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-widest transition-all duration-300 ${
-                cat === 'Semua' ? 'bg-accent text-white shadow-lg shadow-accent/20' : 'bg-white/[0.03] border border-border text-muted hover:text-white hover:border-accent/40'
+              className={`px-6 py-2.5 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all duration-300 ${
+                cat === 'Semua' 
+                  ? 'bg-[#72A0C1] text-white shadow-lg shadow-[#72A0C1]/20' 
+                  : 'bg-white/[0.03] border border-white/5 text-[#9CA3AF] hover:text-white hover:border-[#72A0C1]/40'
               }`}
             >
               {cat}
@@ -62,22 +64,22 @@ export default function BlogPage() {
           ))}
         </div>
 
-        {/* Featured Post */}
+        {/* Featured News */}
         {featured && (
-          <Link href={`/blog/${featured.slug}`} className="group relative block mb-16">
-            <div className="glass-card rounded-[32px] overflow-hidden flex flex-col lg:flex-row border border-border hover:bg-white/[0.03] transition-all duration-500 shadow-2xl shadow-black/40">
-              <div className="lg:w-1/2 h-64 lg:h-auto bg-gradient-to-br from-accent/10 to-background relative overflow-hidden">
+          <Link href={`/blog/${featured.slug}`} className="group relative block mb-20">
+            <div className="glass-card rounded-[32px] overflow-hidden flex flex-col lg:flex-row border border-white/5 hover:border-[#72A0C1]/30 transition-all duration-500">
+              <div className="lg:w-1/2 h-72 lg:h-auto bg-[#0B0E14] relative overflow-hidden">
                 <div className="absolute inset-0 bg-grid opacity-20" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="font-heading font-black text-[12rem] text-white/5 select-none transition-transform duration-700 group-hover:scale-110">01</span>
+                  <span className="font-heading font-black text-[10rem] text-white/[0.03] select-none tracking-tighter uppercase">Headline</span>
                 </div>
-                <div className="absolute top-6 left-6 px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest bg-accent text-white shadow-lg">Terbaru</div>
+                <div className="absolute top-8 left-8 px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] bg-[#72A0C1] text-white shadow-xl">Latest Release</div>
               </div>
 
-              <div className="p-8 lg:p-12 flex flex-col justify-center lg:w-1/2">
-                <div className="flex items-center gap-2 mb-6">
+              <div className="p-10 lg:p-16 flex flex-col justify-center lg:w-1/2">
+                <div className="flex items-center gap-3 mb-6">
                   <span
-                    className="px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider"
+                    className="px-4 py-1 rounded-lg text-[10px] font-bold uppercase tracking-widest"
                     style={{
                       background: `${categoryColors[featured.category] ?? categoryColors.default}15`,
                       color: categoryColors[featured.category] ?? categoryColors.default,
@@ -87,15 +89,19 @@ export default function BlogPage() {
                     {featured.category}
                   </span>
                 </div>
-                <h2 className="font-heading font-bold text-2xl lg:text-3xl text-white mb-4 group-hover:text-accent transition-colors leading-tight">{featured.title}</h2>
-                <p className="text-muted leading-relaxed mb-8 line-clamp-3 text-sm lg:text-base">{featured.excerpt}</p>
-                <div className="flex items-center gap-6 text-[11px] font-bold uppercase tracking-widest text-muted/60">
-                  <span className="flex items-center gap-2">
-                    <User size={14} className="text-accent" />
-                    {featured.author_name}
+                <h2 className="font-heading font-black text-2xl lg:text-4xl text-white mb-6 group-hover:text-[#72A0C1] transition-colors leading-[1.1] uppercase tracking-tight">
+                  {featured.title}
+                </h2>
+                <p className="text-[#9CA3AF] leading-relaxed mb-10 line-clamp-3 text-sm lg:text-base italic">
+                  "{featured.excerpt}"
+                </p>
+                <div className="flex items-center gap-8 text-[10px] font-bold uppercase tracking-widest text-[#6B7280]">
+                  <span className="flex items-center gap-2.5">
+                    <User size={14} className="text-[#72A0C1]" />
+                    Admin Artesion
                   </span>
-                  <span className="flex items-center gap-2">
-                    <Clock size={14} className="text-accent" />
+                  <span className="flex items-center gap-2.5">
+                    <Clock size={14} className="text-[#72A0C1]" />
                     {formatDate(featured.created_at)}
                   </span>
                 </div>
@@ -104,30 +110,36 @@ export default function BlogPage() {
           </Link>
         )}
 
-        {/* Post Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* News Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
           {rest.map((post, i) => {
             const color = categoryColors[post.category] ?? categoryColors.default;
             return (
               <Link key={post.id} href={`/blog/${post.slug}`} className="group flex flex-col">
-                <div className="glass-card rounded-[24px] overflow-hidden border border-border flex flex-col h-full hover:bg-white/[0.03] transition-all duration-500 hover:-translate-y-2">
-                  <div className="h-48 bg-gradient-to-br from-accent/[0.05] to-background relative overflow-hidden">
+                <div className="glass-card rounded-[28px] overflow-hidden border border-white/5 flex flex-col h-full hover:bg-white/[0.02] transition-all duration-500 hover:-translate-y-2 hover:border-[#72A0C1]/20">
+                  <div className="h-52 bg-[#0B0E14] relative overflow-hidden">
                     <div className="absolute inset-0 bg-grid opacity-10" />
-                    <div className="absolute top-4 left-4 px-3 py-1 rounded-lg text-[9px] font-bold uppercase tracking-wider" style={{ background: `${color}15`, color, border: `1px solid ${color}30` }}>
+                    <div className="absolute top-5 left-5 px-3 py-1.5 rounded-lg text-[9px] font-bold uppercase tracking-widest" style={{ background: `${color}15`, color, border: `1px solid ${color}30` }}>
                       {post.category}
                     </div>
-                    <div className="absolute -bottom-4 -right-2 font-heading font-black text-7xl text-white/5 select-none group-hover:text-white/10 transition-colors">{String(i + 2).padStart(2, '0')}</div>
+                    {/* Watermark Icon based on category */}
+                    <div className="absolute -bottom-6 -right-2 text-white/[0.03] select-none group-hover:text-white/[0.08] transition-colors">
+                      {post.category === 'Prestasi' ? <Trophy size={120} /> : <Beaker size={120} />}
+                    </div>
                   </div>
-                  <div className="p-6 flex flex-col flex-1">
-                    <h3 className="font-heading font-bold text-white text-lg leading-snug mb-3 line-clamp-2 group-hover:text-accent transition-colors">{post.title}</h3>
-                    <p className="text-muted text-xs leading-relaxed line-clamp-2 mb-6">{post.excerpt}</p>
-                    <div className="mt-auto pt-5 border-t border-border/50 flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-muted/50">
+                  <div className="p-8 flex flex-col flex-1">
+                    <h3 className="font-heading font-bold text-white text-lg leading-tight mb-4 line-clamp-2 group-hover:text-[#72A0C1] transition-colors uppercase tracking-tight">
+                      {post.title}
+                    </h3>
+                    <p className="text-[#9CA3AF] text-xs leading-relaxed line-clamp-3 mb-8 opacity-80">
+                      {post.excerpt}
+                    </p>
+                    <div className="mt-auto pt-6 border-t border-white/5 flex items-center justify-between text-[9px] font-bold uppercase tracking-[0.15em] text-[#6B7280]">
                       <span className="flex items-center gap-2">
-                        <User size={12} />
-                        {post.author_name}
+                        <User size={12} className="opacity-50" />
+                        Official
                       </span>
-                      <span className="flex items-center gap-2">
-                        <Clock size={12} />
+                      <span className="flex items-center gap-2 text-[#72A0C1]">
                         {formatDate(post.created_at)}
                       </span>
                     </div>

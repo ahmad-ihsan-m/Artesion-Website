@@ -1,6 +1,7 @@
 'use client';
 
-import { Microscope, Palette, Users, BookOpen, Shield, Heart, Coins } from 'lucide-react';
+import Link from 'next/link';
+import { Microscope, Palette, Users, BookOpen, Shield, Heart, Coins, Eye, ArrowUpRight } from 'lucide-react';
 
 const DEPARTMENTS = [
   {
@@ -18,6 +19,23 @@ const DEPARTMENTS = [
       { name: 'Widya Aulianti', role: 'Sekretaris Umum 2' },
       { name: 'Aqilah Callysta Abygail Febyan', role: 'Bendahara Umum 1' },
       { name: 'Rachel Rehoboth Lumbantobing', role: 'Bendahara Umum 2' },
+    ],
+  },
+  {
+    id: '7',
+    name: 'BP',
+    slug: 'bp',
+    full: 'Badan Pengawas',
+    description: 'Bertugas mengawasi kinerja pengurus, mengevaluasi program kerja, dan memastikan seluruh aktivitas organisasi berjalan sesuai AD/ART.',
+    color: '#F4A261',
+    icon: Eye,
+    members: [
+      { name: 'Fildzah Wahyu Izzati', role: 'Wakil Ketua Badan Pengawas' },
+      { name: 'Cornelius Bernard Harefa', role: 'Staff Badan Pengawas' },
+      { name: 'Ar Rasyid Ibrahim Huwaidi', role: 'Staff Badan Pengawas' },
+      { name: 'Ahmad Sauqhi Badrani', role: 'Staff Badan Pengawas' },
+      { name: 'Okto Teguh Budi Santoso', role: 'Staff Badan Pengawas' },
+      { name: 'Dzaki Aditya Nurtyahyadi', role: 'Staff Badan Pengawas' },
     ],
   },
   {
@@ -123,10 +141,10 @@ export default function DepartemenPage() {
           const isEven = i % 2 === 0;
 
           return (
-            <div
+            <Link
               key={dept.id}
-              id={dept.slug}
-              className="group relative p-5 lg:p-10 rounded-2xl lg:rounded-[32px] border border-border bg-white/[0.01] hover:bg-white/[0.03] transition-all duration-500 scroll-mt-24 lg:scroll-mt-32 overflow-hidden shadow-2xl shadow-black/40"
+              href={`/departemen/${dept.slug}`}
+              className="group block relative p-5 lg:p-10 rounded-2xl lg:rounded-[32px] border border-border bg-white/[0.01] hover:bg-white/[0.03] transition-all duration-500 overflow-hidden shadow-2xl shadow-black/40"
             >
               {/* Background Glow */}
               <div className="absolute top-0 right-0 w-64 lg:w-80 h-64 lg:h-80 rounded-full blur-[80px] lg:blur-[100px] opacity-10 transition-opacity group-hover:opacity-20 pointer-events-none" style={{ background: dept.color }} />
@@ -134,23 +152,27 @@ export default function DepartemenPage() {
               <div className={`relative grid lg:grid-cols-2 gap-8 items-start ${!isEven ? 'lg:grid-flow-dense' : ''}`}>
                 {/* Info Section */}
                 <div className={!isEven ? 'lg:col-start-2' : ''}>
-                  <div className="flex items-center gap-4 mb-5">
-                    <div
-                      className="w-12 h-12 lg:w-14 lg:h-14 rounded-xl lg:rounded-2xl flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 shrink-0"
-                      style={{ background: `${dept.color}15`, border: `1px solid ${dept.color}30` }}
-                    >
-                      <Icon size={20} className="lg:w-6 lg:h-6" style={{ color: dept.color }} />
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="flex items-center gap-4">
+                      <div
+                        className="w-12 h-12 lg:w-14 lg:h-14 rounded-xl lg:rounded-2xl flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 shrink-0"
+                        style={{ background: `${dept.color}15`, border: `1px solid ${dept.color}30` }}
+                      >
+                        <Icon size={20} className="lg:w-6 lg:h-6" style={{ color: dept.color }} />
+                      </div>
+                      <div>
+                        <h2 className="font-heading font-bold text-xl lg:text-2xl text-white mb-0.5">{dept.name}</h2>
+                        <p className="text-accent text-[9px] lg:text-[10px] font-bold uppercase tracking-widest">{dept.full}</p>
+                      </div>
                     </div>
-                    <div>
-                      <h2 className="font-heading font-bold text-xl lg:text-2xl text-white mb-0.5">{dept.name}</h2>
-                      <p className="text-accent text-[9px] lg:text-[10px] font-bold uppercase tracking-widest">{dept.full}</p>
-                    </div>
+                    {/* Icon Indikator */}
+                    <ArrowUpRight className="text-white/20 group-hover:text-white transition-colors" size={20} />
                   </div>
 
                   <p className="text-muted leading-relaxed text-sm lg:text-base max-w-md">{dept.description}</p>
                 </div>
 
-                {/* Team Composition Section */}
+                {/* Team Composition Section - FULL LIST */}
                 <div className={!isEven ? 'lg:col-start-1 lg:row-start-1' : ''}>
                   <div className="bg-background/40 p-5 lg:p-6 rounded-xl lg:rounded-2xl border border-border">
                     <h3 className="font-heading font-bold text-white text-[10px] lg:text-[11px] mb-4 lg:mb-5 flex items-center gap-2 uppercase tracking-wider">
@@ -161,7 +183,6 @@ export default function DepartemenPage() {
                       {dept.members.map((member, j) => (
                         <div key={j} className="flex items-center gap-3 p-2.5 lg:p-3 rounded-lg lg:rounded-xl bg-white/[0.02] border border-transparent hover:border-border hover:bg-white/[0.04] transition-all group/role">
                           <div className="w-1 h-1 lg:w-1.5 lg:h-1.5 rounded-full shrink-0" style={{ background: j === 0 ? dept.color : `${dept.color}30` }} />
-                          {/* FLEX WRAP DI SINI: Penting supaya nama panjang gak nabrak jabatan di HP */}
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between w-full gap-0.5 sm:gap-2">
                             <span className="text-xs lg:text-sm font-medium text-white group-hover/role:text-accent transition-colors leading-tight">{member.name}</span>
                             <span className="text-[8px] lg:text-[9px] uppercase tracking-wider text-muted font-medium shrink-0">{member.role}</span>
@@ -172,7 +193,7 @@ export default function DepartemenPage() {
                   </div>
                 </div>
               </div>
-            </div>
+            </Link>
           );
         })}
       </div>
