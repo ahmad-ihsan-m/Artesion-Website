@@ -2,17 +2,20 @@
 
 import Link from 'next/link';
 import { ArrowRight, ChevronDown, Sparkles, Users, BookOpen, Zap } from 'lucide-react';
+import type { OrgStats } from '@/lib/db';
 
-const stats = [
-  { label: 'Anggota Aktif', value: '31', icon: Users },
-  { label: 'Departemen', value: '5', icon: Zap },
-  { label: 'Artikel Blog', value: 'On Going', icon: BookOpen },
-];
+interface Props {
+  stats?: OrgStats;
+}
 
-export default function HeroSection() {
+export default function HeroSection({ stats }: Props) {
+  const heroStats = [
+    { label: 'Anggota Aktif', value: stats ? String(stats.pengurusCount) : '31', icon: Users },
+    { label: 'Departemen',    value: stats ? String(stats.departmentCount) : '7', icon: Zap },
+    { label: 'Artikel Blog',  value: stats ? String(stats.publishedPostCount) : '0', icon: BookOpen },
+  ];
+
   return (
-    // Menggunakan min-h-[100dvh] agar tinggi pas dengan layar mobile (mengabaikan address bar)
-    // Menghapus overflow-hidden agar konten tidak terpotong jika layar sangat kecil
     <section className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-x-hidden pt-20 pb-32 sm:py-0">
       {/* Background Effects */}
       <div className="absolute inset-0 bg-grid opacity-100 pointer-events-none" />
@@ -39,7 +42,7 @@ export default function HeroSection() {
         </h1>
 
         {/* Divider */}
-        <div className="w-20 sm:w-24 h-0.5 bg-gradient-to-r from-transparent via-[#72A0C1] to-transparent mx-auto mb-6" style={{ animationDelay: '0.2s' }} />
+        <div className="w-20 sm:w-24 h-0.5 bg-gradient-to-r from-transparent via-[#72A0C1] to-transparent mx-auto mb-6" />
 
         {/* Description */}
         <p className="text-[#9CA3AF] text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8 sm:mb-10 animate-fade-up" style={{ animationDelay: '0.2s' }}>
@@ -56,16 +59,16 @@ export default function HeroSection() {
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
           </Link>
           <Link
-            href="/about" // Diubah dari /#tentang
+            href="/about"
             className="w-full sm:w-auto flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-[rgba(114,160,193,0.25)] text-[#9CA3AF] font-semibold text-sm hover:text-white hover:border-[rgba(114,160,193,0.5)] hover:bg-[rgba(114,160,193,0.08)] transition-all duration-300"
           >
             Tentang Kami
           </Link>
         </div>
 
-        {/* Stats */}
+        {/* Stats — live from DB */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-lg mx-auto animate-fade-up" style={{ animationDelay: '0.4s' }}>
-          {stats.map(({ label, value, icon: Icon }) => (
+          {heroStats.map(({ label, value, icon: Icon }) => (
             <div key={label} className="glass-card rounded-2xl p-4 flex sm:flex-col items-center gap-4 sm:gap-0 text-center group hover:-translate-y-1 transition-all duration-300">
               <Icon size={16} className="text-[#72A0C1] group-hover:scale-110 transition-transform sm:mx-auto sm:mb-2" />
               <div className="text-left sm:text-center">
@@ -77,7 +80,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Scroll indicator - Tersembunyi di layar sangat kecil jika konten terlalu panjang */}
+      {/* Scroll indicator */}
       <a href="#tentang" className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 hidden xs:flex flex-col items-center gap-2 text-[#4B5563] hover:text-[#72A0C1] transition-colors z-20">
         <span className="text-[10px] tracking-widest uppercase opacity-70">Scroll</span>
         <ChevronDown size={18} className="animate-bounce" />

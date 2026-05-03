@@ -1,97 +1,112 @@
-import { Target, Eye, Heart, Award } from 'lucide-react';
+import { Target, Eye, Heart, Award, Quote } from 'lucide-react';
+import Image from 'next/image';
 
 const values = [
   {
     icon: Target,
     title: 'Profesionalisme',
-    desc: 'Mengedepankan standar kerja yang tinggi dan integritas dalam setiap kegiatan organisasi Artesion.',
+    desc: 'Mengedepankan standar kerja tinggi dan integritas dalam setiap gerak organisasi.',
   },
   {
     icon: Eye,
     title: 'Transparansi',
-    desc: 'Keterbukaan informasi kepada seluruh anggota sebagai bentuk akuntabilitas organisasi yang sehat.',
+    desc: 'Keterbukaan informasi sebagai fondasi akuntabilitas organisasi yang sehat.',
   },
   {
     icon: Heart,
     title: 'Kolaborasi',
-    desc: 'Membangun sinergi antar divisi dan angkatan untuk mencapai inovasi yang berdampak luas.',
+    desc: 'Sinergi lintas divisi untuk menciptakan inovasi yang berdampak luas.',
   },
   {
     icon: Award,
     title: 'Inovasi',
-    desc: 'Mendorong kreativitas dan eksplorasi teknologi AI dalam setiap program kerja kami.',
+    desc: 'Eksplorasi teknologi AI yang kreatif dalam setiap program kerja kami.',
   },
 ];
 
 export default function AboutSection() {
   return (
-    <section id="tentang" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="tentang" className="py-24 relative overflow-hidden bg-[#0B0E14]">
+      {/* Dekorasi Latar Belakang */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#72A0C1]/5 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#72A0C1]/5 blur-[100px] rounded-full pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="inline-block text-xs font-semibold text-[#72A0C1] tracking-widest uppercase mb-3">Tentang Kami</span>
-          <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white mb-4">Mengenal Artesion</h2>
-          <div className="accent-divider w-24 mx-auto" />
+        <div className="text-center mb-20">
+          <span className="inline-block text-[10px] font-black text-[#72A0C1] tracking-[0.3em] uppercase mb-4 px-4 py-1.5 rounded-full bg-[#72A0C1]/10 border border-[#72A0C1]/20">About Artesion</span>
+          <h2 className="font-heading font-black text-4xl sm:text-5xl text-white mb-6 tracking-tighter italic uppercase">
+            Satu Visi, <span className="gradient-text">Ekosistem Inovasi</span>
+          </h2>
+          <div className="w-24 h-1 bg-gradient-to-r from-transparent via-[#72A0C1] to-transparent mx-auto rounded-full" />
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
+        <div className="grid lg:grid-cols-2 gap-16 items-center mb-24">
           {/* Text Content */}
-          <div>
-            <h3 className="font-heading font-bold text-2xl text-white mb-4 leading-tight">
-              Satu visi, <span className="gradient-text">ekosistem inovasi</span>
-            </h3>
-            <p className="text-[#9CA3AF] leading-relaxed mb-4">
-              Artesion <span className="text-accent font-medium">Artificial Intelligence Student Association</span> adalah organisasi kemahasiswaan yang berfokus pada pengembangan potensi mahasiswa di bidang kecerdasan buatan dan teknologi masa depan.
-            </p>
-            <p className="text-[#9CA3AF] leading-relaxed mb-6">Wadah sinergi potensi mahasiswa Kecerdasan Buatan IPB University dan teknologi untuk menciptakan inovasi masa depan.</p>
+          <div className="space-y-8">
+            <div className="space-y-4">
+              <h3 className="text-2xl font-bold text-white leading-tight">
+                Mengenal <span className="text-[#72A0C1]">Kabinet Sora</span>
+              </h3>
+              <p className="text-[#9CA3AF] text-lg leading-relaxed italic">"Artesion IPB University adalah organisasi mahasiswa yang berfokus pada pengembangan Kecerdasan Buatan."</p>
+              <p className="text-[#9CA3AF] leading-relaxed">Sebagai wadah sinergi, kami berkomitmen menjadi jembatan antara potensi mahasiswa Kecerdasan Buatan dengan tantangan teknologi masa depan melalui inovasi yang berintegritas.</p>
+            </div>
 
             <div className="flex flex-wrap gap-3">
-              {['Periode 2025/2026', '5 Divisi Utama', '30+ Pengurus', 'AI Driven'].map((tag) => (
-                <span key={tag} className="px-3 py-1 rounded-full text-xs font-medium border border-[rgba(114,160,193,0.2)] text-[#72A0C1] bg-[rgba(114,160,193,0.06)]">
-                  {tag}
+              {[
+                { label: 'Periode 2025/2026', bold: true },
+                { label: '7 Departemen Utama', bold: false },
+                { label: '39 Pengurus', bold: true },
+                { label: 'AI Driven', bold: false },
+              ].map((tag) => (
+                <span
+                  key={tag.label}
+                  className={`px-4 py-2 rounded-xl text-[10px] uppercase tracking-widest font-black border border-white/5 transition-colors hover:border-[#72A0C1]/30 ${tag.bold ? 'bg-[#72A0C1]/10 text-[#72A0C1]' : 'bg-white/5 text-gray-400'}`}
+                >
+                  {tag.label}
                 </span>
               ))}
             </div>
           </div>
 
           {/* Visual Card (Quote Ketua Umum) */}
-          <div className="relative">
-            <div className="glass-card rounded-3xl p-8 relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-[rgba(114,160,193,0.05)] to-transparent" />
-              <div className="relative">
-                {/* Logo Artesion Mini */}
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#72A0C1] to-[#4a7fa5] flex items-center justify-center mb-6 shadow-[0_0_24px_rgba(114,160,193,0.4)]">
-                  <span className="font-heading font-black text-2xl text-white">A</span>
+          <div className="relative group">
+            <div className="absolute inset-0 bg-[#72A0C1]/20 blur-[60px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+            <div className="glass-card rounded-[40px] p-10 relative overflow-hidden border border-white/10 shadow-2xl">
+              <div className="absolute -top-10 -right-10 opacity-5 group-hover:rotate-12 transition-transform duration-700">
+                <Quote size={200} className="text-white" />
+              </div>
+
+              <div className="relative space-y-8">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#72A0C1] to-[#4a7fa5] flex items-center justify-center shadow-lg transform -rotate-3 group-hover:rotate-0 transition-transform">
+                  <Image src="/logo_kabinet.png" alt="Logo" width={32} height={32} className="object-contain" />
                 </div>
-                <blockquote className="text-[#D1D5DB] text-lg leading-relaxed italic mb-6">
+
+                <blockquote className="text-white text-xl leading-relaxed font-medium italic">
                   &ldquo;Membangun generasi mahasiswa yang tidak hanya mahir secara teknis, tetapi juga memiliki integritas dan semangat kolaborasi yang kuat.&rdquo;
                 </blockquote>
-                <div className="flex items-center gap-3">
-                  {/* Inisial WA dari Wanda Amaliyah (sesuai CSV) */}
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#72A0C1] to-[#4a7fa5] flex items-center justify-center text-white text-xs font-bold">WA</div>
+
+                <div className="flex items-center gap-4 pt-6 border-t border-white/5">
+                  <div className="w-12 h-12 rounded-full bg-white/5 border border-[#72A0C1]/30 flex items-center justify-center text-[#72A0C1] font-black text-sm">IS</div>
                   <div>
-                    <p className="text-white text-sm font-semibold">Irgi Setiawan</p>
-                    <p className="text-[#6B7280] text-xs">Ketua Umum Artesion 2025/2026</p>
+                    <p className="text-white font-bold text-sm tracking-tight uppercase">Irgi Setiawan</p>
+                    <p className="text-[#72A0C1] text-[10px] font-black uppercase tracking-widest mt-1">Ketua Himpunan 2025/2026</p>
                   </div>
                 </div>
               </div>
             </div>
-
-            {/* Floating decoration */}
-            <div className="absolute -top-4 -right-4 w-32 h-32 rounded-full border border-[rgba(114,160,193,0.1)] animate-float" />
-            <div className="absolute -bottom-4 -left-4 w-20 h-20 rounded-full border border-[rgba(114,160,193,0.08)] animate-float" style={{ animationDelay: '3s' }} />
           </div>
         </div>
 
         {/* Core Values Section */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {values.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="glass-card rounded-2xl p-6 group hover:-translate-y-1 transition-all duration-300">
-              <div className="w-10 h-10 rounded-xl bg-[rgba(114,160,193,0.1)] border border-[rgba(114,160,193,0.2)] flex items-center justify-center mb-4 group-hover:bg-[rgba(114,160,193,0.15)] transition-colors">
-                <Icon size={18} className="text-[#72A0C1]" />
+            <div key={title} className="glass-card rounded-3xl p-8 group hover:-translate-y-2 transition-all duration-500 border border-white/5 hover:border-[#72A0C1]/30">
+              <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center mb-6 group-hover:bg-[#72A0C1]/20 transition-all duration-500 transform group-hover:rotate-6">
+                <Icon size={22} className="text-[#72A0C1]" />
               </div>
-              <h4 className="font-heading font-semibold text-white mb-2">{title}</h4>
-              <p className="text-[#6B7280] text-sm leading-relaxed">{desc}</p>
+              <h4 className="font-bold text-white mb-3 text-lg">{title}</h4>
+              <p className="text-[#9CA3AF] text-sm leading-relaxed">{desc}</p>
             </div>
           ))}
         </div>

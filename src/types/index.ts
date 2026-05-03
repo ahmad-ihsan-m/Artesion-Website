@@ -59,3 +59,30 @@ export interface AdminUser {
   department: string | null;
   avatar_url: string | null;
 }
+
+// Auth system types
+export interface User {
+  id: string;
+  email: string;
+  name: string;
+  role: "admin" | "department";
+  department: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Post {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string | null;
+  content: string | null;
+  cover_image: string | null;
+  type: "blog" | "news";
+  author_id: string;
+  author_name: string;
+  department: string | null;
+  status: "draft" | "published";
+  created_at: string;
+  updated_at: string;
+}

@@ -1,54 +1,22 @@
-'use client';
-
 import Link from 'next/link';
-import { ArrowRight, Microscope, Palette, Users, BookOpen, Shield, Heart } from 'lucide-react';
+import { ArrowRight, Microscope, Palette, Users, BookOpen, Shield, Heart, Coins, Eye, Cpu, Globe, Zap } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import type { PublicDepartment } from '@/lib/db';
 
-const departments = [
-  {
-    icon: Microscope,
-    name: 'Ristek',
-    full: 'Riset & Teknologi',
-    desc: 'Fokus pada pengembangan riset AI dan inovasi teknologi cerdas.',
-    href: '/departemen#ristek',
-  },
-  {
-    icon: Palette,
-    name: 'Creative',
-    full: 'Creative Branding',
-    desc: 'Mengelola identitas visual, media sosial, dan konten kreatif Artesion.',
-    href: '/departemen#creative-branding',
-  },
-  {
-    icon: BookOpen,
-    name: 'Edusion',
-    full: 'Edukasi & Literasi',
-    desc: 'Pusat pengembangan materi dan peningkatan literasi teknologi AI.',
-    href: '/departemen#edusion',
-  },
-  {
-    icon: Users,
-    name: 'Unity',
-    full: 'Sinergi & Hubungan',
-    desc: 'Membangun kolaborasi internal dan hubungan eksternal yang solid.',
-    href: '/departemen#unity',
-  },
-  {
-    icon: Shield,
-    name: 'BPH',
-    full: 'Badan Pengurus Harian',
-    desc: 'Inti penggerak organisasi dan manajemen administratif Artesion.',
-    href: '/departemen#bph',
-  },
-  {
-    icon: Heart,
-    name: 'Internal',
-    full: 'Manajemen Organisasi',
-    desc: 'Fokus pada kesejahteraan anggota dan kesehatan internal organisasi.',
-    href: '/departemen#internal',
-  },
-];
+// Map icon name strings (stored in DB) to Lucide components
+const ICON_MAP: Record<string, LucideIcon> = {
+  Microscope, Palette, Users, BookOpen, Shield, Heart, Coins, Eye, Cpu, Globe, Zap,
+};
 
-export default function DepartemenPreview() {
+function getIcon(name: string): LucideIcon {
+  return ICON_MAP[name] ?? Users;
+}
+
+interface Props {
+  departments: PublicDepartment[];
+}
+
+export default function DepartemenPreview({ departments }: Props) {
   return (
     <section id="departemen" className="py-24 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -64,27 +32,43 @@ export default function DepartemenPreview() {
           </Link>
         </div>
 
+        {departments.length === 0 && (
+          <p className="text-center text-muted py-12">Data departemen belum tersedia.</p>
+        )}
+
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {departments.map(({ icon: Icon, name, full, desc, href }) => (
-            <Link key={name} href={href} className="group relative p-8 rounded-3xl border border-border bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-300 hover:-translate-y-1 shadow-2xl shadow-black/20">
-              <div className="flex items-start justify-between mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center transition-all group-hover:scale-110 group-hover:bg-accent/20">
-                  <Icon size={22} className="text-accent" />
+          {departments.map((dept) => {
+            const Icon = getIcon(dept.icon);
+            return (
+              <Link
+                key={dept.id}
+                href={`/departemen/${dept.slug}`}
+                className="group relative p-8 rounded-3xl border border-border bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-300 hover:-translate-y-1 shadow-2xl shadow-black/20"
+              >
+                <div className="flex items-start justify-between mb-6">
+                  <div className="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center transition-all group-hover:scale-110 group-hover:bg-accent/20">
+                    <Icon size={22} className="text-accent" />
+                  </div>
+                  <div className="opacity-0 group-hover:opacity-100 transition-opacity">
+                    <ArrowRight size={18} className="text-accent" />
+                  </div>
                 </div>
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity">
-                  <ArrowRight size={18} className="text-accent" />
-                </div>
-              </div>
 
-              <h4 className="font-heading font-bold text-white text-lg mb-1 group-hover:text-accent transition-colors">{name}</h4>
-              <p className="text-accent text-[11px] mb-3 font-semibold tracking-wider uppercase">{full}</p>
-              <p className="text-muted text-sm leading-relaxed mb-4">{desc}</p>
+                <h4 className="font-heading font-bold text-white text-lg mb-1 group-hover:text-accent transition-colors">
+                  {dept.name}
+                </h4>
+                {dept.full_name && (
+                  <p className="text-accent text-[11px] mb-3 font-semibold tracking-wider uppercase">
+                    {dept.full_name}
+                  </p>
+                )}
+                <p className="text-muted text-sm leading-relaxed mb-4 line-clamp-2">{dept.description}</p>
 
-              {/* Decorative line on hover */}
-              <div className="absolute bottom-0 left-8 right-8 h-px bg-linear-to-r from-transparent via-accent/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            </Link>
-          ))}
+                <div className="absolute bottom-0 left-8 right-8 h-px bg-linear-to-r from-transparent via-accent/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

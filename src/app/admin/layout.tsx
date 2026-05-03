@@ -4,37 +4,36 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  LayoutDashboard, FileText, Upload, LogOut, ChevronRight, Menu, X, Bell
+  LayoutDashboard, FileText, Upload, LogOut, ChevronRight,
+  Menu, X, Bell, Newspaper, Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const sidebarLinks = [
-  { icon: LayoutDashboard, label: "Dashboard", href: "/admin" },
-  { icon: FileText, label: "Kelola Blog", href: "/admin/blog" },
-  { icon: Upload, label: "Kelola Materi", href: "/admin/materi" },
-];
+interface SessionUser {
+  id: string;
+  name: string;
+  email: string;
+  role: "admin" | "department";
+  department: string | null;
+}
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [user, setUser] = useState<{ name: string; role: string } | null>(null);
+  const [user, setUser] = useState<SessionUser | null>(null);
 
   useEffect(() => {
-    // Get user from cookie via API — simplified demo
-    const stored = document.cookie
-      .split(";")
-      .find((c) => c.trim().startsWith("hima_session="));
-    if (!stored) {
-      router.push("/login");
-    } else {
-      try {
-        const val = decodeURIComponent(stored.split("=").slice(1).join("="));
-        setUser(JSON.parse(val));
-      } catch {
-        router.push("/login");
-      }
-    }
+    fetch("/api/auth/me")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.user) {
+          setUser(data.user);
+        } else {
+          router.push("/login");
+        }
+      })
+      .catch(() => router.push("/login"));
   }, [router]);
 
   async function handleLogout() {
@@ -43,6 +42,19 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   if (!user) return null;
+
+  // Build nav links based on role
+  const sidebarLinks = [
+    { icon: LayoutDashboard, label: "Dashboard", href: "/admin/dashboard" },
+    { icon: Newspaper, label: "Kelola Posts", href: "/admin/posts" },
+    // Existing features — untouched
+    { icon: FileText, label: "Kelola Blog (Legacy)", href: "/admin/blog" },
+    { icon: Upload, label: "Kelola Materi", href: "/admin/materi" },
+    // Admin-only
+    ...(user.role === "admin"
+      ? [{ icon: Users, label: "Kelola Users", href: "/admin/users" }]
+      : []),
+  ];
 
   return (
     <div className="flex min-h-screen bg-[#0B0E14]">
@@ -67,9 +79,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
 
         {/* Nav */}
-        <nav className="flex-1 p-4 space-y-1">
+        <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
           {sidebarLinks.map(({ icon: Icon, label, href }) => {
-            const active = pathname === href;
+            const active = pathname === href || pathname.startsWith(href + "/");
             return (
               <Link
                 key={href}
@@ -90,15 +102,19 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           })}
         </nav>
 
-        {/* User + Logout */}
+        {/* User info + role badge + Logout */}
         <div className="p-4 border-t border-[rgba(114,160,193,0.1)]">
           <div className="flex items-center gap-3 px-3 py-2 mb-2">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#72A0C1] to-[#4a7fa5] flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
-              {user.name.charAt(0)}
+              {user.name.charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0">
               <p className="text-white text-sm font-medium truncate">{user.name}</p>
-              <p className="text-[#4B5563] text-xs capitalize">{user.role.replace("_", " ")}</p>
+              <p className="text-[#4B5563] text-xs capitalize">
+                {user.role === "department" && user.department
+                  ? `Dept. ${user.department}`
+                  : user.role}
+              </p>
             </div>
           </div>
           <button
