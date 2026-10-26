@@ -3,118 +3,131 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { Target, Users, Layout, Sparkles } from 'lucide-react';
+import LogoPhilosophy from '@/components/philosophy/LogoPhilosophy';
+import VisionMissionFlipCard from '@/components/about/VisionMissionFlipCard';
+import { HimpunanChart } from '@/components/organization/HimpunanChart';
+import { BadanPengawasChart } from '@/components/organization/BadanPengawasChart';
 
 export default function AboutPage() {
   const [activeTab, setActiveTab] = useState<'himpunan' | 'bp'>('himpunan');
 
   return (
-    <main className="relative min-h-screen pt-32 pb-24 overflow-hidden bg-[#0B0E14]">
+    <main className="relative min-h-screen pt-32 pb-24 overflow-hidden bg-background text-foreground transition-colors duration-200">
       {/* Background Decor */}
-      <div className="absolute inset-0 bg-grid opacity-100 pointer-events-none" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-[#72A0C1]/5 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute inset-0 bg-grid opacity-30 pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-accent/5 blur-[120px] rounded-full pointer-events-none" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
-        {/* --- SECTION 1: ABOUT US --- */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-40">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-32 relative z-10">
+        {/* --- SECTION 1: HERO TENTANG KAMI --- */}
+        <section className="grid lg:grid-cols-2 gap-16 items-center">
           <div className="space-y-6 animate-fade-up">
-            <div className="space-y-2">
-              <p className="text-[#72A0C1] text-xs font-bold tracking-[0.2em] uppercase">About Us</p>
-              <h1 className="font-heading font-black text-5xl sm:text-7xl text-white leading-[1.1]">
-                Kabinet <br />
-                <span className="gradient-text">Sora</span>
-              </h1>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/15 border border-accent/30 text-accent text-xs font-bold uppercase tracking-[0.2em]">
+              <Sparkles size={13} /> Tentang Kami
             </div>
-            <p className="text-[#9CA3AF] text-base sm:text-lg leading-relaxed max-w-xl">
-              <span className="text-white font-medium">Artesion IPB University</span> adalah organisasi mahasiswa yang berfokus pada pengembangan Kecerdasan Buatan. Melalui Kabinet Sora, kami berkomitmen menjadi wadah inovasi yang
+            <h1 className="text-4xl sm:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-none">
+              Mengenal <br />
+              <span className="gradient-text">ARTESION</span>
+            </h1>
+            <p className="text-slate-600 dark:text-slate-300 text-lg leading-relaxed font-normal">
+              <strong className="text-slate-900 dark:text-white font-semibold">ARTESION</strong> (Artificial Intelligence Student Organization) adalah Himpunan Mahasiswa Kecerdasan Buatan di IPB University. Kami hadir sebagai wadah eksplorasi, inovasi, dan kolaborasi untuk
               menjembatani potensi mahasiswa dengan tantangan teknologi masa depan.
             </p>
-            <div className="flex items-center gap-2 text-[#4B5563] text-sm italic border-l-2 border-[#72A0C1]/30 pl-4">
-              <span>"Sinergi Kecerdasan, Inovasi untuk Masa Depan"</span>
+            <div className="flex items-center gap-2 text-slate-500 dark:text-[#94A3B8] text-sm italic border-l-2 border-accent/40 pl-4">
+              <span>&ldquo;Sinergi Kecerdasan, Inovasi untuk Masa Depan&rdquo;</span>
             </div>
           </div>
 
-          <div className="flex items-center justify-center lg:justify-end gap-8 animate-fade-up" style={{ animationDelay: '0.1s' }}>
-            <div className="w-px h-32 bg-gradient-to-b from-transparent via-white/20 to-transparent" />
+          <div className="flex items-center justify-center lg:justify-end gap-6 sm:gap-8 animate-fade-up select-none" style={{ animationDelay: '0.1s' }}>
+            {/* Logo Artesion */}
             <div className="relative group">
-              <div className="absolute inset-0 bg-[#72A0C1]/20 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-              <div className="relative w-48 h-48 sm:w-64 sm:h-64 flex items-center justify-center transition-transform duration-500 group-hover:scale-105">
-                <Image src="/logo_kabinet.png" alt="Logo Artesion" width={256} height={256} className="object-contain drop-shadow-[0_0_30px_rgba(114,160,193,0.2)]" priority />
+              <div className="relative w-32 h-32 sm:w-44 sm:h-44 flex items-center justify-center transition-transform duration-500 group-hover:scale-105">
+                <Image
+                  src="/LOGO_ARTESION.png"
+                  alt="Logo Artesion"
+                  width={180}
+                  height={180}
+                  className="object-contain"
+                  priority
+                />
+              </div>
+            </div>
+
+            {/* Vertical Divider Line */}
+            <div className="w-[1.5px] h-24 sm:h-32 bg-gradient-to-b from-transparent via-slate-300 dark:via-white/25 to-transparent shrink-0" />
+
+            {/* Logo Kabinet Sora */}
+            <div className="relative group">
+              <div className="relative w-32 h-32 sm:w-44 sm:h-44 flex items-center justify-center transition-transform duration-500 group-hover:scale-105">
+                <Image
+                  src="/sora_pake_nama.png"
+                  alt="Logo Kabinet Sora"
+                  width={180}
+                  height={180}
+                  className="object-contain"
+                  priority
+                />
               </div>
             </div>
           </div>
         </section>
 
-        {/* --- SECTION 2: FILOSOFI VISUAL (FULL IMAGE) --- */}
-        <section className="mb-40">
-          <div className="flex flex-col items-center text-center mb-16 space-y-4">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white uppercase tracking-tight text-center">Filosofi Visual</h2>
-            <div className="w-20 h-1 bg-[#72A0C1] rounded-full mx-auto" />
-          </div>
-
-          {/* Container dibuat P-0 agar gambar FULL mentok ke pinggir */}
-          <div className="relative w-full rounded-[40px] overflow-hidden glass-card border border-white/5 shadow-2xl animate-fade-up p-0">
-            <Image src="/filosofi_visual.png" alt="Filosofi Visual Kabinet Sora" width={1920} height={1080} className="w-full h-auto block" />
-          </div>
+        {/* --- SECTION 2: FILOSOFI LOGO (INTERACTIVE 3D EXPLODED VIEW) --- */}
+        <section className="mb-40 -mx-6 lg:-mx-8">
+          <LogoPhilosophy />
 
           {/* SORA HIGHLIGHT */}
-          <div className="mt-12 glass-card p-8 sm:p-12 rounded-[32px] border border-[#72A0C1]/20 bg-linear-to-r from-[#72A0C1]/10 via-transparent to-transparent flex flex-col md:flex-row items-center gap-10 relative overflow-hidden group">
-            <div className="absolute -left-10 -top-10 w-40 h-40 bg-[#72A0C1]/10 blur-[50px] rounded-full" />
+          <div className="max-w-7xl mx-auto px-6 lg:px-8 mt-12">
+            <div className="glass-card p-8 sm:p-12 rounded-[32px] border border-slate-200/80 dark:border-[#72A0C1]/20 bg-gradient-to-r from-accent/10 via-transparent to-transparent flex flex-col md:flex-row items-center gap-10 relative overflow-hidden group shadow-md">
+              <div className="hidden dark:block absolute -left-10 -top-10 w-40 h-40 bg-accent/10 blur-[50px] rounded-full" />
 
-            <div className="relative flex flex-col items-center flex-shrink-0">
-              <div className="text-5xl sm:text-6xl font-black text-white tracking-[0.2em] uppercase drop-shadow-[0_0_15px_rgba(114,160,193,0.5)]">Sora</div>
-              <div className="mt-2 px-4 py-1 rounded-full bg-[#72A0C1] text-[#0B0E14] text-[10px] font-black uppercase tracking-[0.3em]">Nama Kabinet</div>
-            </div>
+              <div className="relative flex items-center justify-center flex-shrink-0">
+                <div className="relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center transition-transform duration-500 group-hover:scale-105">
+                  <Image
+                    src="/sora_kabinet.png"
+                    alt="Logo Kabinet Sora"
+                    width={160}
+                    height={160}
+                    className="object-contain"
+                  />
+                </div>
+              </div>
 
-            <div className="flex-1 space-y-4 relative z-10 text-center md:text-left">
-              <h3 className="text-white font-bold text-xl flex items-center justify-center md:justify-start gap-2">
-                <Sparkles size={18} className="text-[#72A0C1]" />
-                Makna Filosofis
-              </h3>
-              <p className="text-[#9CA3AF] text-base sm:text-lg leading-relaxed italic">
-                Diambil dari bahasa Jepang yang berarti <span className="text-white font-bold underline decoration-[#72A0C1] decoration-2 underline-offset-4">"Langit"</span>. Melambangkan ruang gerak Artesion yang tidak terbatas untuk
-                bereksperimen, tumbuh, dan mencapai puncak inovasi tertinggi tanpa sekat penghalang.
-              </p>
+              <div className="space-y-3 text-center md:text-left">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 text-accent text-xs font-bold uppercase tracking-wider border border-accent/25">
+                  Nama Kabinet
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-wide">Filosofi & Makna Sora</h3>
+                <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
+                  Diambil dari bahasa Jepang yang berarti <span className="text-slate-900 dark:text-white font-bold underline decoration-accent decoration-2 underline-offset-4">&ldquo;Langit&rdquo;</span>. Melambangkan ruang gerak Artesion yang tidak terbatas untuk
+                  bereksperimen, tumbuh, dan mencapai puncak inovasi tertinggi tanpa sekat penghalang.
+                </p>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* --- SECTION 3: VISION --- */}
-        <section className="mb-40">
-          <div className="relative glass-card p-16 sm:p-28 rounded-[56px] border border-white/5 overflow-hidden text-center max-w-5xl mx-auto space-y-12 animate-fade-up">
-            <div className="absolute top-0 right-0 p-8 opacity-[0.03] text-white pointer-events-none leading-none select-none">
-              <span className="font-serif font-black text-[300px] lg:text-[450px]">”</span>
-            </div>
-            <div className="absolute bottom-0 left-0 p-8 opacity-[0.03] text-white pointer-events-none leading-none select-none">
-              <span className="font-serif font-black text-[300px] lg:text-[450px]">“</span>
-            </div>
-
-            <div className="relative z-10 inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#72A0C1]/10 text-[#72A0C1] text-xs font-bold uppercase tracking-[0.3em] border border-[#72A0C1]/20">
-              <Target size={14} className="animate-pulse" /> Our Vision
-            </div>
-
-            <p className="text-2xl sm:text-4xl lg:text-5xl font-heading font-black text-white leading-[1.3] lg:leading-[1.25] tracking-tight italic relative z-10 max-w-4xl mx-auto px-4 sm:px-10">
-              "Menjadi pusat keunggulan mahasiswa dalam pengembangan teknologi AI yang <span className="text-[#9BBFDB] drop-shadow-[0_0_10px_rgba(155,191,219,0.3)]">berintegritas</span>, inovatif, dan berdampak nyata."
-            </p>
-          </div>
+        {/* --- SECTION 3: 3D FLIP VISION & MISSION --- */}
+        <section className="mb-40 animate-fade-up">
+          <VisionMissionFlipCard />
         </section>
 
-        {/* --- SECTION 4: STRUKTUR ORGANISASI (FULL IMAGE) --- */}
+        {/* --- SECTION 4: STRUKTUR ORGANISASI --- */}
         <section className="animate-fade-up mb-20">
           <div className="flex flex-col items-center text-center mb-12 space-y-4">
-            <h2 className="text-4xl sm:text-6xl font-black text-white uppercase tracking-tighter">Struktur Organisasi</h2>
-            <div className="w-24 h-1.5 bg-[#72A0C1] rounded-full mx-auto" />
+            <h2 className="text-4xl sm:text-6xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Struktur Organisasi</h2>
+            <div className="w-24 h-1.5 bg-accent rounded-full mx-auto" />
 
-            <div className="flex p-1 bg-white/5 rounded-2xl border border-white/10 mt-8 mx-auto w-fit">
+            <div className="flex p-1 bg-slate-200/80 dark:bg-white/5 rounded-2xl border border-slate-300 dark:border-white/10 mt-8 mx-auto w-fit">
               <button
                 onClick={() => setActiveTab('himpunan')}
-                className={`flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all duration-300 ${activeTab === 'himpunan' ? 'bg-[#72A0C1] text-white shadow-lg' : 'text-[#9CA3AF] hover:text-white'}`}
+                className={`flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all duration-300 cursor-pointer ${activeTab === 'himpunan' ? 'bg-accent text-white shadow-md shadow-accent/20' : 'text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-white'}`}
               >
                 <Users size={18} />
                 Himpunan
               </button>
               <button
                 onClick={() => setActiveTab('bp')}
-                className={`flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all duration-300 ${activeTab === 'bp' ? 'bg-[#72A0C1] text-white shadow-lg' : 'text-[#9CA3AF] hover:text-white'}`}
+                className={`flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all duration-300 cursor-pointer ${activeTab === 'bp' ? 'bg-accent text-white shadow-md shadow-accent/20' : 'text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-white'}`}
               >
                 <Layout size={18} />
                 Badan Pengawas
@@ -122,17 +135,21 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Container Image - P-0 agar gambar mentok ke pinggir card */}
-          <div className="relative w-full rounded-[40px] overflow-hidden glass-card border border-white/5 shadow-2xl p-0 flex items-center justify-center bg-white">
-            {activeTab === 'himpunan' ? (
-              <div key="himpunan" className="animate-in fade-in zoom-in duration-500 w-full flex justify-center">
-                <Image src="/struktur_himpunan.png" alt="Struktur Himpunan" width={1920} height={1080} className="w-full h-auto block" priority />
-              </div>
-            ) : (
-              <div key="bp" className="animate-in fade-in zoom-in duration-500 w-full flex justify-center">
-                <Image src="/struktur_bp.png" alt="Struktur Badan Pengawas" width={1920} height={1080} className="w-full h-auto block" priority />
-              </div>
-            )}
+          {/* Interactive Code-Driven Flowchart */}
+          <div className="relative w-full rounded-[32px] sm:rounded-[40px] bg-slate-50/95 dark:bg-[#0E1526]/80 backdrop-blur-xl border border-slate-200/80 dark:border-accent/20 shadow-xl dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-4 sm:p-8 lg:p-10 transition-all overflow-hidden">
+            <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
+            <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-accent/10 blur-[100px] rounded-full pointer-events-none" />
+            <div className="relative z-10">
+              {activeTab === 'himpunan' ? (
+                <div key="himpunan" className="animate-in fade-in zoom-in duration-300 w-full">
+                  <HimpunanChart />
+                </div>
+              ) : (
+                <div key="bp" className="animate-in fade-in zoom-in duration-300 w-full">
+                  <BadanPengawasChart />
+                </div>
+              )}
+            </div>
           </div>
         </section>
       </div>

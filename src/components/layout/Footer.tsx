@@ -1,105 +1,186 @@
 'use client';
 
+import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Instagram, Mail } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { Instagram, Facebook, Youtube, MapPin, Mail, Phone, ArrowUpRight } from 'lucide-react';
 
-// Komponen Ikon WhatsApp Custom (SVG Resmi)
-const WhatsAppIcon = ({ size = 18 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.148-.67-1.611-.918-2.21-.242-.588-.487-.508-.67-.517-.174-.01-.371-.012-.57-.012-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 0 5.415 0 12.054c0 2.123.551 4.197 1.594 6.015L0 24l6.117-1.605a11.815 11.815 0 005.93 1.588h.005c6.632 0 12.05-5.417 12.05-12.056a11.78 11.78 0 00-3.53-8.514z" />
+// Official X (Twitter) icon SVG
+const XIcon = ({ size = 15 }: { size?: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
   </svg>
 );
 
-const footerLinks = {
-  navigasi: [
-    { label: 'Tentang Artesion', href: '/#tentang' },
-    { label: 'Visi & Misi', href: '/#visi-misi' },
-    { label: 'Struktur Organisasi', href: '/#struktur' },
-    { label: 'Departemen', href: '/departemen' },
-  ],
-  konten: [
-    { label: 'Blog & Berita', href: '/blog' },
-    { label: 'Event & Kegiatan', href: '/blog?category=event' },
-  ],
-};
-
-const socialLinks = [
-  { icon: WhatsAppIcon, href: 'https:/wa.me/081314539216', label: 'WhatsApp' }, // Pake WhatsAppIcon custom
-  { icon: Instagram, href: 'https://instagram.com/artesionipb', label: 'Instagram' },
-  { icon: Mail, href: 'mailto:artesion@ipb.ac.id', label: 'Email' },
-];
-
 export default function Footer() {
-  const year = new Date().getFullYear();
+  const pathname = usePathname();
+
+  // Hide footer completely when logged in / inside admin panel or login pages
+  if (pathname.startsWith('/admin') || pathname.startsWith('/login')) {
+    return null;
+  }
+
+  const socialLinks = [
+    { icon: Instagram, href: 'https://instagram.com/artesionipb', label: 'Instagram' },
+    { icon: XIcon, href: '#', label: 'X (Twitter)' },
+    { icon: Youtube, href: '#', label: 'YouTube' },
+    { icon: Facebook, href: '#', label: 'Facebook' },
+  ];
 
   return (
-    <footer id="footer" className="relative mt-20 border-t border-border/50 bg-background/50">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-150 h-px bg-linear-to-r from-transparent via-accent to-transparent opacity-40" />
+    <footer className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 bg-background text-foreground transition-colors duration-200">
+      <div className="max-w-7xl mx-auto">
+        {/* Main Glassmorphic Footer Card */}
+        <div className="relative rounded-[32px] sm:rounded-[44px] bg-gradient-to-b from-slate-50/95 via-slate-100/90 to-white/95 dark:from-[#111B2E]/95 dark:via-[#0E1527]/95 dark:to-[#080D17]/95 border border-slate-200/80 dark:border-[#72A0C1]/30 p-8 sm:p-12 lg:p-14 backdrop-blur-2xl shadow-xl dark:shadow-[0_20px_60px_rgba(0,0,0,0.8),0_0_35px_rgba(114,160,193,0.15)] overflow-hidden transition-colors">
+          {/* Subtle Ambient Glow */}
+          <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#72A0C1]/10 blur-[100px] rounded-full pointer-events-none" />
+          <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-[#38BDF8]/10 blur-[100px] rounded-full pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="relative w-12 h-12 flex items-center justify-center transition-all hover:scale-105">
-                <Image src="/LOGO_ARTESION.png" alt="Logo Artesion" width={48} height={48} className="object-contain" />
+          {/* Top 3-Column Grid */}
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-10 border-b border-slate-200 dark:border-white/10">
+            {/* Column 1: Brand & Organization Info (5 cols) */}
+            <div className="lg:col-span-5 space-y-5">
+              <div className="flex items-center gap-3">
+                <div className="relative w-10 h-10 flex-shrink-0">
+                  <Image
+                    src="/logo/artesion.png"
+                    alt="Logo Artesion"
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+                <div>
+                  <h3 className="font-heading font-black text-xl text-slate-900 dark:text-white tracking-tight leading-none">
+                    ARTESION <span className="gradient-text">IPB</span>
+                  </h3>
+                  <p className="text-xs font-semibold text-accent tracking-wider uppercase mt-1">
+                    Kabinet Sora 2025/2026
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="font-heading font-bold text-white tracking-tight text-lg">ARTESION</p>
-                <p className="text-[10px] text-accent tracking-widest uppercase font-semibold">Student Association</p>
+
+              <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed font-normal max-w-sm">
+                Himpunan Mahasiswa Kecerdasan Buatan IPB University. Wadah inovasi, riset, dan akselerasi potensi mahasiswa untuk memajukan teknologi masa depan.
+              </p>
+
+              {/* Social Media Links */}
+              <div className="pt-2 flex items-center gap-2.5">
+                {socialLinks.map(({ icon: Icon, href, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href === '#' ? undefined : '_blank'}
+                    rel={href === '#' ? undefined : 'noopener noreferrer'}
+                    aria-label={label}
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-200/70 dark:bg-white/[0.05] border border-slate-300 dark:border-white/15 hover:border-accent hover:bg-accent/15 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-accent dark:hover:text-white transition-all duration-300 hover:-translate-y-1 shadow-xs"
+                  >
+                    <Icon size={16} />
+                  </a>
+                ))}
               </div>
             </div>
-            <p className="text-sm text-muted leading-relaxed mb-6 max-w-xs">Wadah kolaborasi dan inovasi mahasiswa AI IPB University dalam membangun solusi teknologi yang berdampak.</p>
 
-            <div className="flex gap-3">
-              {socialLinks.map(({ icon: Icon, href, label }) => (
+            {/* Column 2: Sekretariat & Lokasi (4 cols) */}
+            <div className="lg:col-span-4 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 text-accent text-xs font-semibold uppercase tracking-wider border border-accent/25">
+                <MapPin size={13} /> Sekretariat
+              </div>
+
+              <div className="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed font-normal">
+                <p className="font-semibold text-slate-900 dark:text-white">FMIPA Golden Corner, Babakan</p>
+                <p className="text-slate-600 dark:text-slate-300">CPRJ+RGG IPB University, Dramaga</p>
+                <p className="text-slate-500 dark:text-slate-400">Kabupaten Bogor, Jawa Barat 16680</p>
+              </div>
+
+              <a
+                href="https://maps.google.com/?q=IPB+University+Dramaga+Bogor"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-accent dark:text-[#38BDF8] hover:underline transition-colors group"
+              >
+                <span>Buka Google Maps</span>
+                <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+            </div>
+
+            {/* Column 3: Kontak & Komunikasi (3 cols) */}
+            <div className="lg:col-span-3 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 text-accent text-xs font-semibold uppercase tracking-wider border border-accent/25">
+                <Mail size={13} /> Kontak
+              </div>
+
+              <div className="space-y-3">
+                {/* Email Item */}
                 <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl border border-border flex items-center justify-center text-muted hover:text-accent hover:border-accent/50 hover:bg-accent/5 transition-all duration-300"
+                  href="mailto:artesion@apps.ipb.ac.id"
+                  className="flex items-start gap-3 group p-3 rounded-xl bg-white/70 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 hover:border-accent hover:bg-accent/5 dark:hover:bg-white/[0.06] transition-all"
                 >
-                  <Icon size={18} />
+                  <Mail size={16} className="text-accent mt-0.5 flex-shrink-0 group-hover:scale-110 transition-transform" />
+                  <div className="text-xs truncate">
+                    <p className="text-slate-500 dark:text-slate-300 text-xs uppercase font-semibold tracking-wider">Email Resmi</p>
+                    <p className="text-slate-900 dark:text-white font-medium group-hover:text-accent transition-colors truncate mt-0.5">
+                      artesion@apps.ipb.ac.id
+                    </p>
+                  </div>
                 </a>
-              ))}
+
+                {/* Phone Item */}
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-white/70 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10">
+                  <Phone size={16} className="text-accent mt-0.5 flex-shrink-0" />
+                  <div className="text-xs space-y-1.5">
+                    <p className="text-slate-500 dark:text-slate-300 text-xs uppercase font-semibold tracking-wider">Narahubung (WhatsApp)</p>
+                    <a
+                      href="https://wa.me/6285382926858"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block text-slate-800 dark:text-slate-200 hover:text-accent transition-colors font-medium text-xs sm:text-sm"
+                    >
+                      +62 853-8292-6858 <span className="text-slate-500 dark:text-slate-300 text-xs font-semibold">(Irgi)</span>
+                    </a>
+                    <a
+                      href="https://wa.me/6285695537095"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block text-slate-800 dark:text-slate-200 hover:text-accent transition-colors font-medium text-xs sm:text-sm"
+                    >
+                      +62 856-9553-7095 <span className="text-slate-500 dark:text-slate-300 text-xs font-semibold">(Fathan)</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div>
-            <h4 className="font-heading font-bold text-white text-sm mb-5 uppercase tracking-wider">Navigasi</h4>
-            <ul className="space-y-3">
-              {footerLinks.navigasi.map((link) => (
-                <li key={link.label}>
-                  <Link href={link.href} className="text-sm text-muted hover:text-accent transition-colors">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Bottom Bar: Copyright & Quick Links */}
+          <div className="relative z-10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-center sm:text-left">
+              &copy; {new Date().getFullYear()} <strong className="text-slate-900 dark:text-white font-semibold">ARTESION IPB University</strong> &middot; Kabinet Sora. Hak Cipta Dilindungi.
+            </p>
 
-          <div>
-            <h4 className="font-heading font-bold text-white text-sm mb-5 uppercase tracking-wider">Konten</h4>
-            <ul className="space-y-3">
-              {footerLinks.konten.map((link) => (
-                <li key={link.label}>
-                  <Link href={link.href} className="text-sm text-muted hover:text-accent transition-colors">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="h-px w-full bg-linear-to-r from-transparent via-border to-transparent mb-8" />
-
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] md:text-xs text-muted/60">
-          <p>© {year} ARTESION IPB University. All rights reserved.</p>
-          <div className="flex items-center gap-1">
-            <span>Developed by</span>
-            <span className="text-accent font-medium">Ahmad Ihsan Maulana</span>
+            <div className="flex flex-wrap items-center justify-center gap-5 text-slate-600 dark:text-slate-300 font-medium">
+              <Link href="/about" className="hover:text-accent dark:hover:text-white transition-colors">
+                Tentang Kami
+              </Link>
+              <span className="text-slate-300 dark:text-white/20">&bull;</span>
+              <Link href="/about#filosofi-logo" className="hover:text-accent dark:hover:text-white transition-colors">
+                Filosofi Logo
+              </Link>
+              <span className="text-slate-300 dark:text-white/20">&bull;</span>
+              <Link href="/departemen" className="hover:text-accent dark:hover:text-white transition-colors">
+                Departemen
+              </Link>
+              <span className="text-slate-300 dark:text-white/20">&bull;</span>
+              <Link href="/blog" className="hover:text-accent dark:hover:text-white transition-colors">
+                Berita & Blog
+              </Link>
+            </div>
           </div>
         </div>
       </div>

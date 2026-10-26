@@ -1,8 +1,9 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { Clock, User, Newspaper, Beaker, Trophy, BookOpen } from 'lucide-react';
+import Image from 'next/image';
+import { Clock, User, Newspaper, BookOpen } from 'lucide-react';
 import { getPublishedPosts } from '@/lib/db';
-import { formatDate } from '@/lib/utils';
+import { formatDate, stripHtml } from '@/lib/utils';
 
 export const revalidate = 300;
 
@@ -44,29 +45,29 @@ export default async function BlogPage({ searchParams }: Props) {
   const rest = filteredPosts.slice(1);
 
   return (
-    <div className="min-h-screen bg-[#0B0E14]">
+    <div className="min-h-screen bg-background text-foreground transition-colors duration-200">
       {/* Header */}
-      <div className="relative py-16 lg:py-24 border-b border-white/5 overflow-hidden">
-        <div className="absolute inset-0 bg-grid opacity-10" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#72A0C1]/5 blur-[120px] rounded-full pointer-events-none" />
+      <div className="relative py-16 lg:py-24 border-b border-border overflow-hidden bg-gradient-to-b from-accent/5 via-background to-background">
+        <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/10 blur-[120px] rounded-full pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="inline-flex items-center gap-2 text-[10px] font-bold text-[#72A0C1] tracking-[0.2em] uppercase mb-4 px-4 py-1.5 rounded-full bg-[#72A0C1]/10 border border-[#72A0C1]/20">
-            <Newspaper size={12} className="animate-pulse" />
-            Official Press Release Hub
+          <span className="inline-flex items-center gap-2 text-xs font-bold text-accent tracking-wider uppercase mb-4 px-4 py-1.5 rounded-full bg-accent/10 border border-accent/25">
+            <Newspaper size={14} className="animate-pulse" />
+            Pusat Siaran Pers Resmi
           </span>
-          <h1 className="font-heading font-black text-4xl sm:text-6xl text-white mb-6 tracking-tight">
-            Blog & News <span className="gradient-text">Artesion</span>
+          <h1 className="font-heading font-black text-4xl sm:text-6xl text-slate-900 dark:text-white mb-6 tracking-tight">
+            Berita & Blog <span className="gradient-text">Artesion</span>
           </h1>
-          <p className="text-[#9CA3AF] max-w-3xl mx-auto text-sm lg:text-base leading-relaxed">
-            Pusat informasi resmi Artesion IPB University. Kanal publikasi untuk rilis edukasi <span className="text-white font-medium">Infosion</span>, pusat kompetisi <span className="text-white font-medium">Compesion</span>, dokumentasi{' '}
-            <span className="text-white font-medium">Riset AI</span>, dan apresiasi <span className="text-white font-medium">Prestasi</span> Kabinet Sora.
+          <p className="text-slate-600 dark:text-slate-300 max-w-3xl mx-auto text-sm lg:text-base leading-relaxed font-normal">
+            Pusat informasi resmi Artesion IPB University. Kanal publikasi untuk rilis edukasi <span className="text-slate-900 dark:text-white font-semibold">Infosion</span>, pusat kompetisi <span className="text-slate-900 dark:text-white font-semibold">Compesion</span>, dokumentasi{' '}
+            <span className="text-slate-900 dark:text-white font-semibold">Riset AI</span>, dan apresiasi <span className="text-slate-900 dark:text-white font-semibold">Prestasi</span> Kabinet Sora.
           </p>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        {/* Type Filter - Menyesuaikan Screenshot 4 dengan style lama */}
+        {/* Type Filter */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-16">
           {['Semua', 'Infosion', 'Compesion', 'Riset AI', 'Prestasi'].map((label) => {
             const isActive = category === label || (!category && label === 'Semua');
@@ -74,8 +75,10 @@ export default async function BlogPage({ searchParams }: Props) {
               <Link
                 key={label}
                 href={label === 'Semua' ? '/blog' : `/blog?category=${label}`}
-                className={`px-6 py-2.5 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all duration-300 ${
-                  isActive ? 'bg-[#72A0C1] text-white shadow-lg shadow-[#72A0C1]/20' : 'bg-white/[0.03] border border-white/5 text-[#9CA3AF] hover:text-white hover:border-[#72A0C1]/40'
+                className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
+                  isActive
+                    ? 'bg-accent text-white shadow-md shadow-accent/25'
+                    : 'bg-slate-200/70 dark:bg-white/[0.04] border border-slate-300 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-accent/40'
                 }`}
               >
                 {label}
@@ -87,52 +90,57 @@ export default async function BlogPage({ searchParams }: Props) {
         {/* Empty state */}
         {filteredPosts.length === 0 && (
           <div className="text-center py-24">
-            <Newspaper size={48} className="text-[#2d3748] mx-auto mb-4" />
-            <p className="text-[#4B5563] text-lg">Belum ada artikel dalam kategori ini.</p>
+            <Newspaper size={48} className="text-slate-400 dark:text-[#2d3748] mx-auto mb-4" />
+            <p className="text-slate-600 dark:text-[#94A3B8] text-lg font-medium">Belum ada artikel dalam kategori ini.</p>
           </div>
         )}
 
         {/* Featured post */}
         {featured && (
           <Link href={`/blog/${featured.slug}`} className="group relative block mb-20">
-            <div className="glass-card rounded-[32px] overflow-hidden flex flex-col lg:flex-row border border-white/5 hover:border-[#72A0C1]/30 transition-all duration-500">
+            <div className="glass-card rounded-[32px] overflow-hidden flex flex-col lg:flex-row border border-slate-200/80 dark:border-white/10 hover:border-accent/40 transition-all duration-500 shadow-md hover:shadow-xl">
               {featured.cover_image ? (
                 <div className="lg:w-1/2 h-72 lg:h-auto relative overflow-hidden">
-                  <img src={featured.cover_image} alt={featured.title} className="w-full h-full object-cover" />
-                  <div className="absolute top-8 left-8 px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] bg-[#72A0C1] text-white shadow-xl">Latest Release</div>
+                  <Image
+                    src={featured.cover_image}
+                    alt={featured.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    priority
+                  />
+                  <div className="absolute top-6 left-6 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-accent text-white shadow-lg z-10">Rilis Terbaru</div>
                 </div>
               ) : (
-                <div className="lg:w-1/2 h-72 lg:h-auto bg-[#0B0E14] relative overflow-hidden">
+                <div className="lg:w-1/2 h-72 lg:h-auto bg-slate-100 dark:bg-[#0B0E14] relative overflow-hidden flex items-center justify-center">
                   <div className="absolute inset-0 bg-grid opacity-20" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="font-heading font-black text-[10rem] text-white/[0.03] select-none tracking-tighter uppercase">Headline</span>
-                  </div>
-                  <div className="absolute top-8 left-8 px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] bg-[#72A0C1] text-white shadow-xl">Latest Release</div>
+                  <span className="font-heading font-black text-6xl lg:text-7xl text-slate-300 dark:text-white/[0.04] select-none tracking-tighter uppercase">Headline</span>
+                  <div className="absolute top-6 left-6 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-accent text-white shadow-lg">Rilis Terbaru</div>
                 </div>
               )}
 
-              <div className="p-10 lg:p-16 flex flex-col justify-center lg:w-1/2">
-                <div className="flex items-center gap-3 mb-6">
+              <div className="p-8 sm:p-10 lg:p-14 flex flex-col justify-center lg:w-1/2">
+                <div className="flex items-center gap-3 mb-4">
                   <span
-                    className="px-4 py-1 rounded-lg text-[10px] font-bold uppercase tracking-widest"
+                    className="px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider"
                     style={{
-                      background: `${TYPE_COLORS[featured.type] ?? TYPE_COLORS.blog}15`,
+                      background: `${TYPE_COLORS[featured.type] ?? TYPE_COLORS.blog}20`,
                       color: TYPE_COLORS[featured.type] ?? TYPE_COLORS.blog,
-                      border: `1px solid ${TYPE_COLORS[featured.type] ?? TYPE_COLORS.blog}30`,
+                      border: `1px solid ${TYPE_COLORS[featured.type] ?? TYPE_COLORS.blog}40`,
                     }}
                   >
                     {TYPE_LABELS[featured.type] ?? 'Blog'}
                   </span>
                 </div>
-                <h2 className="font-heading font-black text-2xl lg:text-4xl text-white mb-6 group-hover:text-[#72A0C1] transition-colors leading-[1.1] uppercase tracking-tight">{featured.title}</h2>
-                {featured.excerpt && <p className="text-[#9CA3AF] leading-relaxed mb-10 line-clamp-3 text-sm lg:text-base italic">&ldquo;{featured.excerpt}&rdquo;</p>}
-                <div className="flex items-center gap-8 text-[10px] font-bold uppercase tracking-widest text-[#6B7280]">
-                  <span className="flex items-center gap-2.5">
-                    <User size={14} className="text-[#72A0C1]" />
+                <h2 className="font-heading font-extrabold text-2xl lg:text-3xl text-slate-900 dark:text-white mb-4 group-hover:text-accent transition-colors leading-tight tracking-tight">{featured.title}</h2>
+                {featured.excerpt && <p className="text-slate-600 dark:text-slate-300 leading-relaxed mb-6 line-clamp-3 text-sm sm:text-base font-normal italic">&ldquo;{stripHtml(featured.excerpt)}&rdquo;</p>}
+                <div className="flex items-center gap-6 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="flex items-center gap-2">
+                    <User size={14} className="text-accent" />
                     {featured.author_name}
                   </span>
-                  <span className="flex items-center gap-2.5">
-                    <Clock size={14} className="text-[#72A0C1]" />
+                  <span className="flex items-center gap-2">
+                    <Clock size={14} className="text-accent" />
                     {formatDate(featured.created_at)}
                   </span>
                 </div>
@@ -142,34 +150,40 @@ export default async function BlogPage({ searchParams }: Props) {
         )}
 
         {/* Posts Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {rest.map((post) => {
             const color = TYPE_COLORS[post.type] ?? TYPE_COLORS.blog;
             return (
               <Link key={post.id} href={`/blog/${post.slug}`} className="group flex flex-col">
-                <div className="glass-card rounded-[28px] overflow-hidden border border-white/5 flex flex-col h-full hover:bg-white/[0.02] transition-all duration-500 hover:-translate-y-2 hover:border-[#72A0C1]/20">
-                  <div className="h-52 relative overflow-hidden">
+                <div className="glass-card rounded-[28px] overflow-hidden border border-slate-200/80 dark:border-white/10 flex flex-col h-full hover:bg-slate-50/50 dark:hover:bg-white/[0.02] transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/40 shadow-sm hover:shadow-lg">
+                  <div className="h-52 relative overflow-hidden bg-slate-100 dark:bg-[#0B0E14]">
                     {post.cover_image ? (
-                      <img src={post.cover_image} alt={post.title} className="w-full h-full object-cover" />
+                      <Image
+                        src={post.cover_image}
+                        alt={post.title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
                     ) : (
-                      <div className="w-full h-full bg-[#0B0E14]">
-                        <div className="absolute inset-0 bg-grid opacity-10" />
+                      <div className="w-full h-full flex items-center justify-center">
+                        <div className="absolute inset-0 bg-grid opacity-15" />
+                        <BookOpen size={40} className="text-slate-300 dark:text-white/10" />
                       </div>
                     )}
-                    <div className="absolute top-5 left-5 px-3 py-1.5 rounded-lg text-[9px] font-bold uppercase tracking-widest" style={{ background: `${color}15`, color, border: `1px solid ${color}30` }}>
+                    <div className="absolute top-4 left-4 px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-white/90 dark:bg-black/80 backdrop-blur-sm z-10" style={{ color, border: `1px solid ${color}40` }}>
                       {TYPE_LABELS[post.type] ?? 'Blog'}
                     </div>
-                    <div className="absolute -bottom-6 -right-2 text-white/[0.03] select-none group-hover:text-white/[0.08] transition-colors">{post.type === 'news' ? <BookOpen size={120} /> : <Beaker size={120} />}</div>
                   </div>
-                  <div className="p-8 flex flex-col flex-1">
-                    <h3 className="font-heading font-bold text-white text-lg leading-tight mb-4 line-clamp-2 group-hover:text-[#72A0C1] transition-colors uppercase tracking-tight">{post.title}</h3>
-                    <p className="text-[#9CA3AF] text-xs leading-relaxed line-clamp-3 mb-8 opacity-80">{post.excerpt}</p>
-                    <div className="mt-auto pt-6 border-t border-white/5 flex items-center justify-between text-[9px] font-bold uppercase tracking-[0.15em] text-[#6B7280]">
-                      <span className="flex items-center gap-2">
-                        <User size={12} className="opacity-50" />
-                        {post.author_name}
+                  <div className="p-6 sm:p-7 flex flex-col flex-1">
+                    <h3 className="font-heading font-bold text-slate-900 dark:text-white text-lg leading-snug mb-3 line-clamp-2 group-hover:text-accent transition-colors tracking-tight">{post.title}</h3>
+                    <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed line-clamp-3 mb-6 font-normal">{stripHtml(post.excerpt || post.content)}</p>
+                    <div className="mt-auto pt-4 border-t border-slate-200/80 dark:border-white/5 flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                      <span className="flex items-center gap-1.5 truncate max-w-[50%]">
+                        <User size={13} className="text-accent" />
+                        <span className="truncate">{post.author_name}</span>
                       </span>
-                      <span className="flex items-center gap-2 text-[#72A0C1]">{formatDate(post.created_at)}</span>
+                      <span className="flex items-center gap-1.5 text-accent">{formatDate(post.created_at)}</span>
                     </div>
                   </div>
                 </div>

@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Upload, Plus, Trash2, Edit3, Search, FileText, File, Presentation, ArrowLeft, Save, X, Download } from "lucide-react";
+import { Upload, Plus, Trash2, Search, FileText, File, Presentation, ArrowLeft, Save, X, Download } from "lucide-react";
 import { MOCK_MATERI } from "@/lib/mock-data";
 import { Materi } from "@/types";
-import { formatDate } from "@/lib/utils";
 
 type ViewState = "list" | "upload";
 type FileType = "pdf" | "ppt" | "doc" | "other";
@@ -254,53 +253,55 @@ export default function AdminMateriPage() {
 
       {/* Table */}
       <div className="glass-card rounded-2xl overflow-hidden">
-        <table className="w-full">
-          <thead>
-            <tr className="border-b border-[rgba(114,160,193,0.1)]">
-              <th className="text-left px-5 py-3.5 text-xs font-semibold text-[#6B7280] uppercase">Materi</th>
-              <th className="text-left px-5 py-3.5 text-xs font-semibold text-[#6B7280] uppercase hidden sm:table-cell">Departemen</th>
-              <th className="text-left px-5 py-3.5 text-xs font-semibold text-[#6B7280] uppercase hidden md:table-cell">Unduhan</th>
-              <th className="text-right px-5 py-3.5 text-xs font-semibold text-[#6B7280] uppercase">Aksi</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filtered.map((m) => {
-              const Icon = fileTypeIcon[m.file_type] ?? fileTypeIcon.other;
-              const color = fileTypeColor[m.file_type] ?? fileTypeColor.other;
-              return (
-                <tr key={m.id} className="border-b border-[rgba(114,160,193,0.06)] hover:bg-[rgba(114,160,193,0.02)] transition-colors last:border-0">
-                  <td className="px-5 py-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: `${color}18`, border: `1px solid ${color}30` }}>
-                        <Icon size={14} style={{ color }} />
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr className="border-b border-[rgba(114,160,193,0.1)]">
+                <th className="text-left px-5 py-3.5 text-xs font-semibold text-[#6B7280] uppercase">Materi</th>
+                <th className="text-left px-5 py-3.5 text-xs font-semibold text-[#6B7280] uppercase hidden sm:table-cell">Departemen</th>
+                <th className="text-left px-5 py-3.5 text-xs font-semibold text-[#6B7280] uppercase hidden md:table-cell">Unduhan</th>
+                <th className="text-right px-5 py-3.5 text-xs font-semibold text-[#6B7280] uppercase">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map((m) => {
+                const Icon = fileTypeIcon[m.file_type] ?? fileTypeIcon.other;
+                const color = fileTypeColor[m.file_type] ?? fileTypeColor.other;
+                return (
+                  <tr key={m.id} className="border-b border-[rgba(114,160,193,0.06)] hover:bg-[rgba(114,160,193,0.02)] transition-colors last:border-0">
+                    <td className="px-5 py-4 min-w-[200px]">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: `${color}18`, border: `1px solid ${color}30` }}>
+                          <Icon size={14} style={{ color }} />
+                        </div>
+                        <div>
+                          <p className="text-white text-sm font-medium line-clamp-1">{m.title}</p>
+                          <p className="text-[#4B5563] text-xs">{m.file_size} · {m.file_type.toUpperCase()}</p>
+                        </div>
                       </div>
-                      <div>
-                        <p className="text-white text-sm font-medium line-clamp-1">{m.title}</p>
-                        <p className="text-[#4B5563] text-xs">{m.file_size} · {m.file_type.toUpperCase()}</p>
+                    </td>
+                    <td className="px-5 py-4 hidden sm:table-cell whitespace-nowrap">
+                      <span className="px-2.5 py-1 rounded-full text-xs bg-[rgba(114,160,193,0.1)] text-[#72A0C1]">{m.department}</span>
+                    </td>
+                    <td className="px-5 py-4 text-sm text-[#6B7280] hidden md:table-cell whitespace-nowrap">
+                      <span className="flex items-center gap-1"><Download size={12} />{m.download_count}x</span>
+                    </td>
+                    <td className="px-5 py-4 whitespace-nowrap">
+                      <div className="flex items-center justify-end gap-1">
+                        <button
+                          onClick={() => handleDelete(m.id)}
+                          className="p-2 rounded-lg text-[#6B7280] hover:text-red-400 hover:bg-red-500/10 transition-all"
+                        >
+                          <Trash2 size={14} />
+                        </button>
                       </div>
-                    </div>
-                  </td>
-                  <td className="px-5 py-4 hidden sm:table-cell">
-                    <span className="px-2.5 py-1 rounded-full text-xs bg-[rgba(114,160,193,0.1)] text-[#72A0C1]">{m.department}</span>
-                  </td>
-                  <td className="px-5 py-4 text-sm text-[#6B7280] hidden md:table-cell">
-                    <span className="flex items-center gap-1"><Download size={12} />{m.download_count}x</span>
-                  </td>
-                  <td className="px-5 py-4">
-                    <div className="flex items-center justify-end gap-1">
-                      <button
-                        onClick={() => handleDelete(m.id)}
-                        className="p-2 rounded-lg text-[#6B7280] hover:text-red-400 hover:bg-red-500/10 transition-all"
-                      >
-                        <Trash2 size={14} />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

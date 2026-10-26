@@ -34,9 +34,9 @@ export default function AboutSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-20">
-          <span className="inline-block text-[10px] font-black text-[#72A0C1] tracking-[0.3em] uppercase mb-4 px-4 py-1.5 rounded-full bg-[#72A0C1]/10 border border-[#72A0C1]/20">About Artesion</span>
+          <span className="inline-block text-[10px] font-black text-[#72A0C1] tracking-[0.3em] uppercase mb-4 px-4 py-1.5 rounded-full bg-[#72A0C1]/10 border border-[#72A0C1]/20">Tentang Artesion</span>
           <h2 className="font-heading font-black text-4xl sm:text-5xl text-white mb-6 tracking-tighter italic uppercase">
-            Satu Visi, <span className="gradient-text">Ekosistem Inovasi</span>
+            Satu Visi, <span className="gradient-text pr-2 inline-block">Ekosistem Inovasi</span>
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-transparent via-[#72A0C1] to-transparent mx-auto rounded-full" />
         </div>
@@ -48,7 +48,7 @@ export default function AboutSection() {
               <h3 className="text-2xl font-bold text-white leading-tight">
                 Mengenal <span className="text-[#72A0C1]">Kabinet Sora</span>
               </h3>
-              <p className="text-[#9CA3AF] text-lg leading-relaxed italic">"Artesion IPB University adalah organisasi mahasiswa yang berfokus pada pengembangan Kecerdasan Buatan."</p>
+              <p className="text-[#9CA3AF] text-lg leading-relaxed italic">&ldquo;Artesion IPB University adalah organisasi mahasiswa yang berfokus pada pengembangan Kecerdasan Buatan.&rdquo;</p>
               <p className="text-[#9CA3AF] leading-relaxed">Sebagai wadah sinergi, kami berkomitmen menjadi jembatan antara potensi mahasiswa Kecerdasan Buatan dengan tantangan teknologi masa depan melalui inovasi yang berintegritas.</p>
             </div>
 
@@ -79,7 +79,7 @@ export default function AboutSection() {
 
               <div className="relative space-y-8">
                 <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#72A0C1] to-[#4a7fa5] flex items-center justify-center shadow-lg transform -rotate-3 group-hover:rotate-0 transition-transform">
-                  <Image src="/logo_kabinet.png" alt="Logo" width={32} height={32} className="object-contain" />
+                  <Image src="/sora_pake_nama.png" alt="Logo" width={32} height={32} className="object-contain" />
                 </div>
 
                 <blockquote className="text-white text-xl leading-relaxed font-medium italic">

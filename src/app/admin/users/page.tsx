@@ -1,388 +1,593 @@
-"use client";
+'use client';
 
-import { useState, useEffect, useCallback } from "react";
-import { Plus, Pencil, Trash2, Users, X, AlertCircle, Check } from "lucide-react";
-import { formatDate } from "@/lib/utils";
-import type { User } from "@/types";
+import React, { useState, useEffect } from 'react';
+import {
+  KeyRound,
+  Shield,
+  CheckCircle2,
+  AlertTriangle,
+  Eye,
+  EyeOff,
+  Building2,
+  Lock,
+  Sparkles,
+  Users,
+  RefreshCw,
+} from 'lucide-react';
+import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
-const DEPARTMENTS = [
-  "devsion", "riset", "medinfo", "psdm", "kewirausahaan", "kesekretariatan", "pengabdian",
-];
-
-interface FormData {
+interface AdminAccount {
+  id: string;
+  username: string;
   name: string;
-  email: string;
-  password: string;
-  role: "admin" | "department";
-  department: string;
+  role: 'admin' | 'department';
+  department: string | null;
 }
 
-const EMPTY_FORM: FormData = {
-  name: "",
-  email: "",
-  password: "",
-  role: "department",
-  department: "",
+export const KNOWN_ACCOUNTS: Record<string, { name: string; dept: string; roleBadge: string; badgeColor: string }> = {
+  bphsora: {
+    name: 'Badan Pengurus Harian (BPH)',
+    dept: 'BPH',
+    roleBadge: 'Admin (BPH)',
+    badgeColor: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border-emerald-500/30',
+  },
+  bpsora: {
+    name: 'Badan Pengawas (BP)',
+    dept: 'BP',
+    roleBadge: 'Badan Pengawas (BP)',
+    badgeColor: 'bg-blue-500/15 text-blue-600 dark:text-blue-300 border-blue-500/30',
+  },
+  restechsora: {
+    name: 'Research & Technology (RESTECH)',
+    dept: 'Ristek',
+    roleBadge: 'Approver (RESTECH)',
+    badgeColor: 'bg-accent/15 text-accent border-accent/30',
+  },
+  anovsora: {
+    name: 'Education (ANOV)',
+    dept: 'Anov',
+    roleBadge: 'Divisi',
+    badgeColor: 'bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10',
+  },
+  cnbsora: {
+    name: 'Creative & Branding (CNB)',
+    dept: 'Creative Branding',
+    roleBadge: 'Divisi',
+    badgeColor: 'bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10',
+  },
+  unitysora: {
+    name: 'Strategic Relations (UNITY)',
+    dept: 'Unity',
+    roleBadge: 'Divisi',
+    badgeColor: 'bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10',
+  },
+  fundsora: {
+    name: 'Finance & Business (FUND)',
+    dept: 'Fund',
+    roleBadge: 'Divisi',
+    badgeColor: 'bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10',
+  },
+  admin: {
+    name: 'Admin Artesion (Master)',
+    dept: 'Master Admin',
+    roleBadge: 'Master Admin',
+    badgeColor: 'bg-purple-500/15 text-purple-600 dark:text-purple-300 border-purple-500/30',
+  },
 };
 
-export default function UsersPage() {
-  const [users, setUsers] = useState<User[]>([]);
-  const [loading, setLoading] = useState(true);
+const DEFAULT_ACCOUNTS: AdminAccount[] = [
+  { id: '1', username: 'bphsora', name: 'Badan Pengurus Harian (BPH)', role: 'admin', department: 'BPH' },
+  { id: '2', username: 'bpsora', name: 'Badan Pengawas (BP)', role: 'department', department: 'BP' },
+  { id: '3', username: 'restechsora', name: 'Research & Technology (RESTECH)', role: 'admin', department: 'Ristek' },
+  { id: '4', username: 'anovsora', name: 'Education (ANOV)', role: 'department', department: 'Anov' },
+  { id: '5', username: 'cnbsora', name: 'Creative & Branding (CNB)', role: 'department', department: 'Creative Branding' },
+  { id: '6', username: 'unitysora', name: 'Strategic Relations (UNITY)', role: 'department', department: 'Unity' },
+  { id: '7', username: 'fundsora', name: 'Finance & Business (FUND)', role: 'department', department: 'Fund' },
+  { id: '8', username: 'admin', name: 'Admin Artesion (Master)', role: 'admin', department: 'Master Admin' },
+];
 
-  const [showForm, setShowForm] = useState(false);
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [form, setForm] = useState<FormData>(EMPTY_FORM);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
-  const [successMsg, setSuccessMsg] = useState("");
+export default function UsersAndSecurityPage() {
+  const [currentUser, setCurrentUser] = useState<any>(null);
+  const [accounts, setAccounts] = useState<AdminAccount[]>(DEFAULT_ACCOUNTS);
+  const [loading, setLoading] = useState(false);
 
-  const [deleteId, setDeleteId] = useState<string | null>(null);
-  const [deleting, setDeleting] = useState(false);
+  // Self change password state
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [showCurrentPass, setShowCurrentPass] = useState(false);
+  const [showNewPass, setShowNewPass] = useState(false);
+  const [showConfirmPass, setShowConfirmPass] = useState(false);
+  const [savingSelf, setSavingSelf] = useState(false);
 
-  const fetchUsers = useCallback(async () => {
-    setLoading(true);
-    const res = await fetch("/api/users");
-    if (res.ok) {
-      const data = await res.json();
-      setUsers(data.users ?? []);
+  // Admin reset modal state
+  const [resetTargetUser, setResetTargetUser] = useState<AdminAccount | null>(null);
+  const [adminNewPassword, setAdminNewPassword] = useState('');
+  const [adminConfirmPassword, setAdminConfirmPassword] = useState('');
+  const [showAdminPass, setShowAdminPass] = useState(false);
+  const [savingAdminReset, setSavingAdminReset] = useState(false);
+
+  // Feedback notifications
+  const [notification, setNotification] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+
+  // Get current logged-in user from sessionStorage
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const stored = sessionStorage.getItem('hima_user');
+      if (stored) {
+        try {
+          setCurrentUser(JSON.parse(stored));
+        } catch {
+          setCurrentUser({ role: 'admin', username: 'bphsora', name: 'BPH Sora' });
+        }
+      } else {
+        setCurrentUser({ role: 'admin', username: 'bphsora', name: 'BPH Sora' });
+      }
     }
-    setLoading(false);
   }, []);
 
+  // Fetch accounts from Supabase if admin
+  async function loadAccounts() {
+    if (!isSupabaseConfigured()) return;
+    setLoading(true);
+    try {
+      const { data, error } = await supabase
+        .from('admins')
+        .select('id, username, name, role, department')
+        .order('role', { ascending: true });
+
+      if (!error && data && data.length > 0) {
+        setAccounts(data as AdminAccount[]);
+      }
+    } catch (err) {
+      console.error('Error loading accounts:', err);
+    } finally {
+      setLoading(false);
+    }
+  }
+
   useEffect(() => {
-    fetchUsers();
-  }, [fetchUsers]);
+    loadAccounts();
+  }, []);
 
-  function openNew() {
-    setForm(EMPTY_FORM);
-    setEditingId(null);
-    setError("");
-    setShowForm(true);
-  }
-
-  function openEdit(user: User) {
-    setForm({
-      name: user.name,
-      email: user.email,
-      password: "", // password left blank = don't change
-      role: user.role,
-      department: user.department ?? "",
-    });
-    setEditingId(user.id);
-    setError("");
-    setShowForm(true);
-  }
-
-  async function handleSave(e: React.FormEvent) {
+  // 1. Handle Self Change Password
+  async function handleSelfChangePassword(e: React.FormEvent) {
     e.preventDefault();
-    setSaving(true);
-    setError("");
+    setNotification(null);
 
-    const body: Record<string, string> = {
-      name: form.name,
-      email: form.email,
-      role: form.role,
-      department: form.department,
-    };
-    // Include password only if provided
-    if (form.password) body.password = form.password;
-
-    const method = editingId ? "PUT" : "POST";
-    const url = editingId ? `/api/users/${editingId}` : "/api/users";
-
-    const res = await fetch(url, {
-      method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-
-    const data = await res.json();
-    if (!res.ok) {
-      setError(data.message ?? "Terjadi kesalahan.");
-    } else {
-      setSuccessMsg(editingId ? "Akun berhasil diperbarui." : "Akun berhasil dibuat.");
-      setTimeout(() => setSuccessMsg(""), 3000);
-      setShowForm(false);
-      setEditingId(null);
-      fetchUsers();
+    if (!newPassword || !confirmPassword) {
+      setNotification({ type: 'error', message: 'Mohon isi semua bidang password baru.' });
+      return;
     }
-    setSaving(false);
-  }
 
-  async function handleDelete() {
-    if (!deleteId) return;
-    setDeleting(true);
-    const res = await fetch(`/api/users/${deleteId}`, { method: "DELETE" });
-    if (res.ok) {
-      setSuccessMsg("Akun berhasil dihapus.");
-      setTimeout(() => setSuccessMsg(""), 3000);
-      fetchUsers();
-    } else {
+    if (newPassword.length < 6) {
+      setNotification({ type: 'error', message: 'Password baru minimal 6 karakter.' });
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setNotification({ type: 'error', message: 'Konfirmasi password baru tidak cocok.' });
+      return;
+    }
+
+    setSavingSelf(true);
+
+    try {
+      const res = await fetch('/api/auth/change-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: currentUser?.username || 'bphsora',
+          currentPassword: currentPassword || undefined,
+          newPassword: newPassword,
+          isAdminReset: false,
+        }),
+      });
+
       const data = await res.json();
-      setError(data.message ?? "Gagal menghapus akun.");
+
+      if (!res.ok || data.error) {
+        throw new Error(data.error || 'Gagal mengubah password.');
+      }
+
+      setNotification({
+        type: 'success',
+        message: 'Selamat! Password akun Anda berhasil diperbarui. Gunakan password baru untuk login berikutnya.',
+      });
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
+    } catch (err: any) {
+      setNotification({ type: 'error', message: err.message || 'Terjadi kesalahan saat mengubah password.' });
+    } finally {
+      setSavingSelf(false);
     }
-    setDeleteId(null);
-    setDeleting(false);
   }
+
+  // 2. Handle Admin Reset Password for any Division
+  async function handleAdminConfirmReset(e: React.FormEvent) {
+    e.preventDefault();
+    if (!resetTargetUser) return;
+    setNotification(null);
+
+    if (!adminNewPassword || !adminConfirmPassword) {
+      alert('Mohon isi password baru.');
+      return;
+    }
+
+    if (adminNewPassword.length < 6) {
+      alert('Password baru minimal 6 karakter.');
+      return;
+    }
+
+    if (adminNewPassword !== adminConfirmPassword) {
+      alert('Konfirmasi password tidak cocok.');
+      return;
+    }
+
+    setSavingAdminReset(true);
+
+    try {
+      const res = await fetch('/api/auth/change-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: resetTargetUser.username,
+          newPassword: adminNewPassword,
+          isAdminReset: true,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || data.error) {
+        throw new Error(data.error || 'Gagal mereset password user.');
+      }
+
+      setNotification({
+        type: 'success',
+        message: `Password untuk akun divisi "${resetTargetUser.name}" (${resetTargetUser.username}) berhasil diubah!`,
+      });
+      setResetTargetUser(null);
+      setAdminNewPassword('');
+      setAdminConfirmPassword('');
+    } catch (err: any) {
+      alert(err.message || 'Gagal mereset password.');
+    } finally {
+      setSavingAdminReset(false);
+    }
+  }
+
+  const isAdmin = currentUser?.role === 'admin';
 
   return (
-    <div>
-      {/* Header */}
-      <div className="flex items-center justify-between mb-8">
-        <div>
-          <h1 className="font-heading font-bold text-2xl text-white">Kelola Users</h1>
-          <p className="text-[#6B7280] text-sm mt-1">Manajemen akun pengurus departemen</p>
-        </div>
-        <button
-          onClick={openNew}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#72A0C1] to-[#4a7fa5] text-white text-sm font-medium hover:shadow-[0_0_16px_rgba(114,160,193,0.3)] transition-all"
+    <div className="p-6 sm:p-10 space-y-8 max-w-6xl mx-auto text-foreground">
+      {/* Toast Notification */}
+      {notification && (
+        <div
+          className={`p-4 rounded-2xl border flex items-center justify-between shadow-xl transition-all ${
+            notification.type === 'success'
+              ? 'bg-emerald-50 dark:bg-emerald-950/80 border-emerald-300 dark:border-emerald-500/40 text-emerald-800 dark:text-emerald-200'
+              : 'bg-rose-50 dark:bg-rose-950/80 border-rose-300 dark:border-rose-500/40 text-rose-800 dark:text-rose-200'
+          }`}
         >
-          <Plus size={15} />
-          Tambah Akun
-        </button>
+          <div className="flex items-center gap-3">
+            {notification.type === 'success' ? (
+              <CheckCircle2 className="text-emerald-500 dark:text-emerald-400" size={20} />
+            ) : (
+              <AlertTriangle className="text-rose-500 dark:text-rose-400" size={20} />
+            )}
+            <span className="text-sm font-medium">{notification.message}</span>
+          </div>
+          <button
+            onClick={() => setNotification(null)}
+            className="text-xs opacity-70 hover:opacity-100 font-bold px-2 py-1 cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
+      {/* Header */}
+      <div className="border-b border-slate-200 dark:border-white/10 pb-6 space-y-2">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 text-accent text-xs font-mono font-bold uppercase tracking-wider">
+          <Shield size={13} /> {isAdmin ? 'Manajemen Akun & Keamanan' : 'Keamanan Akun Divisi'}
+        </div>
+        <h1 className="font-heading font-black text-2xl sm:text-3xl lg:text-4xl text-slate-900 dark:text-white tracking-tight">
+          {isAdmin ? 'Kelola Akun & Reset Password' : 'Ganti Password Akun'}
+        </h1>
+        <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm">
+          {isAdmin
+            ? 'Sebagai Admin BPH, Anda dapat melihat seluruh akun divisi, mereset password akun manapun, atau mengganti password Anda sendiri.'
+            : 'Perbarui password akun divisi Anda secara berkala untuk menjaga keamanan portal.'}
+        </p>
       </div>
 
-      {/* Success / Error */}
-      {successMsg && (
-        <div className="flex items-center gap-3 p-4 rounded-2xl bg-green-500/10 border border-green-500/20 text-green-400 text-sm mb-6">
-          <Check size={16} />
-          {successMsg}
-        </div>
-      )}
-      {error && !showForm && (
-        <div className="flex items-center gap-3 p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm mb-6">
-          <AlertCircle size={16} />
-          {error}
-        </div>
-      )}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* =========================================================================
+            SECTION 1: FORM GANTI PASSWORD SAYA (Mudah & Jelas Dipahami)
+            ========================================================================= */}
+        <div className={isAdmin ? 'lg:col-span-5' : 'lg:col-span-8 lg:col-start-3'}>
+          <div className="rounded-[32px] bg-white dark:bg-gradient-to-b dark:from-[#111A2E]/95 dark:via-[#0E1527]/95 dark:to-[#090D18]/95 border border-slate-200 dark:border-accent/30 p-6 sm:p-8 backdrop-blur-2xl shadow-xl dark:shadow-2xl space-y-6 transition-colors">
+            <div className="flex items-center gap-3 border-b border-slate-200 dark:border-white/10 pb-4">
+              <div className="w-10 h-10 rounded-2xl bg-accent/15 border border-accent/30 flex items-center justify-center text-accent">
+                <KeyRound size={20} />
+              </div>
+              <div>
+                <h2 className="font-heading font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                  Ganti Password Saya
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 text-xs font-mono">
+                  Akun: <span className="text-accent font-semibold">{currentUser?.username || 'Saya'}</span> ({currentUser?.name || 'Divisi'})
+                </p>
+              </div>
+            </div>
 
-      {/* Users table */}
-      <div className="glass-card rounded-2xl overflow-hidden">
-        {loading ? (
-          <div className="flex justify-center py-16">
-            <div className="w-6 h-6 border-2 border-[#72A0C1]/20 border-t-[#72A0C1] rounded-full animate-spin" />
-          </div>
-        ) : users.length === 0 ? (
-          <div className="text-center py-16">
-            <Users size={40} className="text-[#2d3748] mx-auto mb-3" />
-            <p className="text-[#4B5563] text-sm">Belum ada akun terdaftar.</p>
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b border-[rgba(114,160,193,0.1)]">
-                  <th className="text-left px-6 py-4 text-[10px] font-bold text-[#4B5563] uppercase tracking-widest">Nama</th>
-                  <th className="text-left px-4 py-4 text-[10px] font-bold text-[#4B5563] uppercase tracking-widest hidden sm:table-cell">Email</th>
-                  <th className="text-left px-4 py-4 text-[10px] font-bold text-[#4B5563] uppercase tracking-widest">Role</th>
-                  <th className="text-left px-4 py-4 text-[10px] font-bold text-[#4B5563] uppercase tracking-widest hidden md:table-cell">Departemen</th>
-                  <th className="text-left px-4 py-4 text-[10px] font-bold text-[#4B5563] uppercase tracking-widest hidden lg:table-cell">Dibuat</th>
-                  <th className="px-4 py-4" />
-                </tr>
-              </thead>
-              <tbody>
-                {users.map((u) => (
-                  <tr
-                    key={u.id}
-                    className="border-b border-[rgba(114,160,193,0.06)] hover:bg-white/[0.02] transition-colors"
+            <form onSubmit={handleSelfChangePassword} className="space-y-4">
+              {/* Password Lama */}
+              <div className="space-y-1.5">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                  Password Lama (Saat Ini)
+                </label>
+                <div className="relative">
+                  <input
+                    type={showCurrentPass ? 'text' : 'password'}
+                    value={currentPassword}
+                    onChange={(e) => setCurrentPassword(e.target.value)}
+                    placeholder="Masukkan password saat ini"
+                    className="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-slate-100 dark:bg-black/40 border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white text-xs placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-accent"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowCurrentPass(!showCurrentPass)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
                   >
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#72A0C1] to-[#4a7fa5] flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
-                          {u.name.charAt(0).toUpperCase()}
-                        </div>
-                        <span className="text-white text-sm font-medium">{u.name}</span>
-                      </div>
-                    </td>
-                    <td className="px-4 py-4 hidden sm:table-cell">
-                      <span className="text-[#6B7280] text-sm">{u.email}</span>
-                    </td>
-                    <td className="px-4 py-4">
-                      <span
-                        className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${
-                          u.role === "admin"
-                            ? "bg-[rgba(114,160,193,0.15)] text-[#72A0C1]"
-                            : "bg-white/5 text-[#6B7280]"
-                        }`}
-                      >
-                        {u.role}
-                      </span>
-                    </td>
-                    <td className="px-4 py-4 hidden md:table-cell">
-                      <span className="text-[#6B7280] text-sm capitalize">{u.department ?? "—"}</span>
-                    </td>
-                    <td className="px-4 py-4 hidden lg:table-cell">
-                      <span className="text-[#4B5563] text-xs">{formatDate(u.created_at)}</span>
-                    </td>
-                    <td className="px-4 py-4">
-                      <div className="flex items-center gap-1 justify-end">
-                        <button
-                          onClick={() => openEdit(u)}
-                          className="w-7 h-7 rounded-lg flex items-center justify-center text-[#6B7280] hover:text-[#72A0C1] hover:bg-[rgba(114,160,193,0.1)] transition-all"
-                        >
-                          <Pencil size={13} />
-                        </button>
-                        <button
-                          onClick={() => setDeleteId(u.id)}
-                          className="w-7 h-7 rounded-lg flex items-center justify-center text-[#6B7280] hover:text-red-400 hover:bg-red-500/10 transition-all"
-                        >
-                          <Trash2 size={13} />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    {showCurrentPass ? <EyeOff size={15} /> : <Eye size={15} />}
+                  </button>
+                </div>
+              </div>
+
+              {/* Password Baru */}
+              <div className="space-y-1.5">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                  Password Baru
+                </label>
+                <div className="relative">
+                  <input
+                    type={showNewPass ? 'text' : 'password'}
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="Minimal 6 karakter"
+                    required
+                    className="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-slate-100 dark:bg-black/40 border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white text-xs placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-accent"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowNewPass(!showNewPass)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+                  >
+                    {showNewPass ? <EyeOff size={15} /> : <Eye size={15} />}
+                  </button>
+                </div>
+              </div>
+
+              {/* Konfirmasi Password Baru */}
+              <div className="space-y-1.5">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                  Ulangi Password Baru
+                </label>
+                <div className="relative">
+                  <input
+                    type={showConfirmPass ? 'text' : 'password'}
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="Ketik ulang password baru"
+                    required
+                    className="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-slate-100 dark:bg-black/40 border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white text-xs placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-accent"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPass(!showConfirmPass)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+                  >
+                    {showConfirmPass ? <EyeOff size={15} /> : <Eye size={15} />}
+                  </button>
+                </div>
+              </div>
+
+              {/* Submit Button */}
+              <button
+                type="submit"
+                disabled={savingSelf}
+                className="w-full mt-2 py-3 rounded-xl bg-gradient-to-r from-accent to-accent-dark text-white font-bold text-xs sm:text-sm shadow-md shadow-accent/20 hover:shadow-[0_0_20px_rgba(114,160,193,0.4)] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer hover:-translate-y-0.5"
+              >
+                {savingSelf ? (
+                  <>
+                    <RefreshCw size={15} className="animate-spin" />
+                    Menyimpan Perubahan...
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 size={16} />
+                    Simpan Password Baru
+                  </>
+                )}
+              </button>
+            </form>
+          </div>
+        </div>
+
+        {/* =========================================================================
+            SECTION 2: DAFTAR SEMUA AKUN & TOMBOL RESET KHUSUS ADMIN (BPH)
+            ========================================================================= */}
+        {isAdmin && (
+          <div className="lg:col-span-7 space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Users size={16} className="text-accent" />
+                <h2 className="font-heading font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                  Daftar Akun Divisi ({accounts.length})
+                </h2>
+              </div>
+              <button
+                onClick={loadAccounts}
+                disabled={loading}
+                className="p-2 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/10 transition-colors cursor-pointer"
+                title="Refresh Daftar"
+              >
+                <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
+              </button>
+            </div>
+
+            <div className="rounded-[28px] bg-white dark:bg-[#0E1527]/90 border border-slate-200 dark:border-white/10 overflow-hidden shadow-lg dark:shadow-xl backdrop-blur-xl transition-colors">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.03] text-slate-600 dark:text-slate-400 font-mono text-[10px] uppercase tracking-wider">
+                      <th className="py-3.5 px-5">Nama Divisi / Organisasi</th>
+                      <th className="py-3.5 px-5">Username</th>
+                      <th className="py-3.5 px-5">Role</th>
+                      <th className="py-3.5 px-5 text-right">Aksi Admin</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 dark:divide-white/5">
+                    {accounts.map((acc) => {
+                      const known = KNOWN_ACCOUNTS[acc.username] || {
+                        name: acc.name || acc.username,
+                        dept: acc.department || 'Divisi',
+                        roleBadge: acc.role === 'admin' ? 'Admin' : 'Divisi',
+                        badgeColor: acc.role === 'admin'
+                          ? 'bg-accent/15 text-accent border-accent/30'
+                          : 'bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10',
+                      };
+                      const displayName = acc.name || known.name;
+                      const displayDept = acc.department || known.dept;
+
+                      return (
+                        <tr key={acc.username} className="hover:bg-slate-50 dark:hover:bg-white/[0.02] transition-colors">
+                          <td className="py-3.5 px-5">
+                            <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                              <Building2 size={13} className="text-accent shrink-0" />
+                              <span>{displayName}</span>
+                            </div>
+                            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+                              Dept: {displayDept}
+                            </div>
+                          </td>
+
+                          <td className="py-3.5 px-5 font-mono text-slate-700 dark:text-slate-300">
+                            {acc.username}
+                          </td>
+
+                          <td className="py-3.5 px-5 whitespace-nowrap">
+                            <span className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-mono font-bold border whitespace-nowrap ${known.badgeColor}`}>
+                              {known.roleBadge}
+                            </span>
+                          </td>
+
+                          <td className="py-3.5 px-5 text-right whitespace-nowrap">
+                            <button
+                              onClick={() => {
+                                setResetTargetUser(acc);
+                                setAdminNewPassword('');
+                                setAdminConfirmPassword('');
+                              }}
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-accent/15 border border-slate-200 dark:border-white/10 hover:border-accent/40 text-slate-700 dark:text-accent hover:text-accent font-bold text-xs transition-all cursor-pointer"
+                            >
+                              <KeyRound size={12} />
+                              Reset Password
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         )}
       </div>
 
-      {/* Create/Edit form modal */}
-      {showForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-          <div className="w-full max-w-md glass-card rounded-2xl border border-[rgba(114,160,193,0.15)] p-6">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="font-heading font-bold text-white text-lg">
-                {editingId ? "Edit Akun" : "Tambah Akun Baru"}
-              </h2>
+      {/* =========================================================================
+          MODAL: ADMIN RESET PASSWORD DIVISI
+          ========================================================================= */}
+      {resetTargetUser && (
+        <div className="fixed inset-0 z-50 bg-black/60 dark:bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="relative w-full max-w-md rounded-[28px] bg-white dark:bg-[#0E1527] border border-slate-200 dark:border-accent/30 p-6 sm:p-8 space-y-5 shadow-2xl">
+            <div className="flex items-start justify-between border-b border-slate-200 dark:border-white/10 pb-3">
+              <div>
+                <h3 className="font-heading font-black text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                  <KeyRound size={18} className="text-accent" />
+                  Reset Password Akun
+                </h3>
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                  Akun: <strong>{resetTargetUser.name}</strong> ({resetTargetUser.username})
+                </p>
+              </div>
               <button
-                onClick={() => setShowForm(false)}
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-[#6B7280] hover:text-white hover:bg-white/10 transition-all"
+                onClick={() => setResetTargetUser(null)}
+                className="text-slate-400 hover:text-slate-700 dark:hover:text-white text-sm p-1 cursor-pointer"
               >
-                <X size={16} />
+                ✕
               </button>
             </div>
 
-            {error && (
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs mb-5">
-                <AlertCircle size={14} />
-                {error}
-              </div>
-            )}
-
-            <form onSubmit={handleSave} className="space-y-4">
-              <div>
-                <label className="block text-[10px] font-bold text-[#6B7280] uppercase tracking-widest mb-1.5">Nama *</label>
-                <input
-                  type="text"
-                  required
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Nama lengkap..."
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-[rgba(114,160,193,0.15)] text-white text-sm placeholder:text-[#4B5563] outline-none focus:border-[rgba(114,160,193,0.4)] transition-colors"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[10px] font-bold text-[#6B7280] uppercase tracking-widest mb-1.5">
-                  Email *{editingId && " (tidak bisa diubah)"}
+            <form onSubmit={handleAdminConfirmReset} className="space-y-4">
+              <div className="space-y-1.5">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                  Password Baru untuk {resetTargetUser.username}
                 </label>
-                <input
-                  type="email"
-                  required={!editingId}
-                  disabled={!!editingId}
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="email@domain.ac.id"
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-[rgba(114,160,193,0.15)] text-white text-sm placeholder:text-[#4B5563] outline-none focus:border-[rgba(114,160,193,0.4)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-                />
+                <div className="relative">
+                  <input
+                    type={showAdminPass ? 'text' : 'password'}
+                    value={adminNewPassword}
+                    onChange={(e) => setAdminNewPassword(e.target.value)}
+                    placeholder="Masukkan password baru"
+                    required
+                    className="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-slate-100 dark:bg-black/40 border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:outline-none focus:border-accent placeholder-slate-400 dark:placeholder-slate-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowAdminPass(!showAdminPass)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+                  >
+                    {showAdminPass ? <EyeOff size={15} /> : <Eye size={15} />}
+                  </button>
+                </div>
               </div>
 
-              <div>
-                <label className="block text-[10px] font-bold text-[#6B7280] uppercase tracking-widest mb-1.5">
-                  Password {editingId ? "(kosongkan jika tidak ingin mengubah)" : "*"}
+              <div className="space-y-1.5">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                  Konfirmasi Password Baru
                 </label>
                 <input
                   type="password"
-                  required={!editingId}
-                  value={form.password}
-                  onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  placeholder={editingId ? "Kosongkan jika tidak berubah" : "Min. 8 karakter"}
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-[rgba(114,160,193,0.15)] text-white text-sm placeholder:text-[#4B5563] outline-none focus:border-[rgba(114,160,193,0.4)] transition-colors"
+                  value={adminConfirmPassword}
+                  onChange={(e) => setAdminConfirmPassword(e.target.value)}
+                  placeholder="Ketik ulang password baru"
+                  required
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-black/40 border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:outline-none focus:border-accent placeholder-slate-400 dark:placeholder-slate-500"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-[10px] font-bold text-[#6B7280] uppercase tracking-widest mb-1.5">Role *</label>
-                  <select
-                    value={form.role}
-                    onChange={(e) => setForm({ ...form, role: e.target.value as "admin" | "department" })}
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-[rgba(114,160,193,0.15)] text-white text-sm outline-none focus:border-[rgba(114,160,193,0.4)]"
-                  >
-                    <option value="department">Department</option>
-                    <option value="admin">Admin</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-[10px] font-bold text-[#6B7280] uppercase tracking-widest mb-1.5">
-                    Departemen{form.role === "department" ? " *" : ""}
-                  </label>
-                  <select
-                    value={form.department}
-                    onChange={(e) => setForm({ ...form, department: e.target.value })}
-                    required={form.role === "department"}
-                    disabled={form.role === "admin"}
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-[rgba(114,160,193,0.15)] text-white text-sm outline-none focus:border-[rgba(114,160,193,0.4)] disabled:opacity-40 disabled:cursor-not-allowed"
-                  >
-                    <option value="">Pilih...</option>
-                    {DEPARTMENTS.map((d) => (
-                      <option key={d} value={d} className="capitalize">{d}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div className="flex gap-3 pt-2">
+              <div className="flex items-center justify-end gap-3 pt-2">
                 <button
                   type="button"
-                  onClick={() => setShowForm(false)}
-                  className="flex-1 py-3 rounded-xl border border-[rgba(114,160,193,0.2)] text-[#6B7280] text-sm font-medium hover:text-white hover:border-[rgba(114,160,193,0.4)] transition-all"
+                  onClick={() => setResetTargetUser(null)}
+                  className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 font-bold text-xs cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  disabled={saving}
-                  className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#72A0C1] to-[#4a7fa5] text-white text-sm font-bold disabled:opacity-50 hover:shadow-[0_0_16px_rgba(114,160,193,0.3)] transition-all"
+                  disabled={savingAdminReset}
+                  className="px-5 py-2 rounded-xl bg-gradient-to-r from-accent to-accent-dark text-white font-bold text-xs shadow-md shadow-accent/20 transition-all cursor-pointer"
                 >
-                  {saving ? (
-                    <span className="flex items-center justify-center gap-2">
-                      <div className="w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin" />
-                      Menyimpan...
-                    </span>
-                  ) : editingId ? "Simpan Perubahan" : "Buat Akun"}
+                  {savingAdminReset ? 'Menyimpan...' : 'Simpan Password'}
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
-
-      {/* Delete confirmation modal */}
-      {deleteId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-          <div className="w-full max-w-sm glass-card rounded-2xl border border-[rgba(114,160,193,0.15)] p-6">
-            <h2 className="font-heading font-bold text-white text-lg mb-2">Hapus Akun?</h2>
-            <p className="text-[#6B7280] text-sm mb-6">
-              Akun ini akan dihapus permanen beserta semua post yang dimilikinya.
-            </p>
-            <div className="flex gap-3">
-              <button
-                onClick={() => setDeleteId(null)}
-                className="flex-1 py-2.5 rounded-xl border border-[rgba(114,160,193,0.2)] text-[#6B7280] text-sm hover:text-white transition-all"
-              >
-                Batal
-              </button>
-              <button
-                onClick={handleDelete}
-                disabled={deleting}
-                className="flex-1 py-2.5 rounded-xl bg-red-500/90 text-white text-sm font-medium disabled:opacity-50 hover:bg-red-500 transition-all"
-              >
-                {deleting ? "Menghapus..." : "Hapus"}
-              </button>
-            </div>
           </div>
         </div>
       )}

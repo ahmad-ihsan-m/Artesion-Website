@@ -3,13 +3,13 @@ import { ArrowRight, Microscope, Palette, Users, BookOpen, Shield, Heart, Coins,
 import type { LucideIcon } from 'lucide-react';
 import type { PublicDepartment } from '@/lib/db';
 
-// Map icon name strings (stored in DB) to Lucide components
 const ICON_MAP: Record<string, LucideIcon> = {
   Microscope, Palette, Users, BookOpen, Shield, Heart, Coins, Eye, Cpu, Globe, Zap,
 };
 
-function getIcon(name: string): LucideIcon {
-  return ICON_MAP[name] ?? Users;
+function DepartmentIcon({ name, size = 22, className }: { name: string; size?: number; className?: string }) {
+  const Icon = ICON_MAP[name] ?? Users;
+  return <Icon size={size} className={className} />;
 }
 
 interface Props {
@@ -26,7 +26,7 @@ export default function DepartemenPreview({ departments }: Props) {
             <span className="inline-block text-xs font-semibold text-accent tracking-widest uppercase mb-3">Struktur Organisasi</span>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white">Departemen ARTESION</h2>
           </div>
-          <Link href="/departemen" className="flex items-center gap-2 text-sm text-accent hover:text-white font-medium transition-colors group">
+          <Link href="/departemen/bph" className="flex items-center gap-2 text-sm text-accent hover:text-white font-medium transition-colors group">
             Lihat Semua
             <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
           </Link>
@@ -39,7 +39,6 @@ export default function DepartemenPreview({ departments }: Props) {
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {departments.map((dept) => {
-            const Icon = getIcon(dept.icon);
             return (
               <Link
                 key={dept.id}
@@ -48,7 +47,7 @@ export default function DepartemenPreview({ departments }: Props) {
               >
                 <div className="flex items-start justify-between mb-6">
                   <div className="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center transition-all group-hover:scale-110 group-hover:bg-accent/20">
-                    <Icon size={22} className="text-accent" />
+                    <DepartmentIcon name={dept.icon} size={22} className="text-accent" />
                   </div>
                   <div className="opacity-0 group-hover:opacity-100 transition-opacity">
                     <ArrowRight size={18} className="text-accent" />

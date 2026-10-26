@@ -1,198 +1,138 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, User, Target } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
-import {
-  Microscope, Palette, Users, Shield, BookOpen, Coins, Eye, Heart, Cpu, Globe, Zap,
-} from 'lucide-react';
-import { getDepartmentBySlug, getPengurusByDept, getProkerByDept } from '@/lib/db';
+import { ArrowLeft, Target, Sparkles } from 'lucide-react';
+import { departments, departmentList } from '@/data/departments';
+import DepartmentTabs from '@/components/departemen/DepartmentTabs';
+import DepartmentHeader from '@/components/departemen/DepartmentHeader';
+import DepartmentHero from '@/components/departemen/DepartmentHero';
 
-export const revalidate = 3600;
-
-interface Props {
+interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-const ICON_MAP: Record<string, LucideIcon> = {
-  Microscope, Palette, Users, Shield, BookOpen, Coins, Eye, Heart, Cpu, Globe, Zap,
-};
-
-function getIcon(name: string): LucideIcon {
-  return ICON_MAP[name] ?? Users;
+export async function generateStaticParams() {
+  return departmentList.map((dept) => ({
+    slug: dept.slug,
+  }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const dept = await getDepartmentBySlug(slug);
-  if (!dept) return { title: 'Departemen Tidak Ditemukan' };
+  const department = departments[slug?.toLowerCase()];
+
+  if (!department) {
+    return { title: 'Departemen Tidak Ditemukan' };
+  }
+
   return {
-    title: `${dept.full_name ?? dept.name} — ARTESION`,
-    description: dept.description ?? undefined,
+    title: `${department.fullName} (${department.name}) — ARTESION`,
+    description: department.description,
   };
 }
 
-export default async function DetailDepartemen({ params }: Props) {
+export default async function DepartmentDetailPage({ params }: PageProps) {
   const { slug } = await params;
+  const department = departments[slug?.toLowerCase()];
 
-  const [dept, members, proker] = await Promise.all([
-    getDepartmentBySlug(slug),
-    getPengurusByDept(slug),
-    getProkerByDept(slug),
-  ]);
-
-  if (!dept) notFound();
-
-  const Icon = getIcon(dept.icon);
+  if (!department) {
+    notFound();
+  }
 
   return (
-    <main className="min-h-screen bg-[#0B0E14] text-white pt-24 pb-20">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Back button */}
-        <Link href="/departemen" className="inline-flex items-center gap-2 text-gray-500 hover:text-[#72A0C1] transition-colors mb-8 group">
-          <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
-          <span className="text-sm font-bold uppercase tracking-widest">Back to Departments</span>
-        </Link>
+    <main className="min-h-screen bg-background text-foreground pt-16 lg:pt-20 pb-24 transition-colors duration-200">
+      {/* 1. Horizontal Department Navigation Tabs */}
+      <DepartmentTabs currentSlug={department.slug} />
 
-        {/* Header */}
-        <section className="grid lg:grid-cols-2 gap-12 items-center mb-20">
-          <div className="space-y-6">
-            <div className="flex items-center gap-4">
-              <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center"
-                style={{ background: `${dept.color}20`, border: `1px solid ${dept.color}40` }}
-              >
-                <Icon size={24} style={{ color: dept.color }} />
-              </div>
-              <div>
-                <h1 className="text-4xl lg:text-6xl font-black italic tracking-tighter uppercase">
-                  {dept.name}
-                </h1>
-                {dept.full_name && (
-                  <p className="text-sm font-semibold uppercase tracking-widest mt-1" style={{ color: dept.color }}>
-                    {dept.full_name}
-                  </p>
-                )}
-              </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        {/* Back Link */}
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-500 dark:text-gray-400 hover:text-accent transition-colors group cursor-pointer"
+        >
+          <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
+          <span>Kembali ke Beranda</span>
+        </Link>
+      </div>
+
+      {/* 2. Department Header */}
+      <DepartmentHeader department={department} />
+
+      {/* 3. Main Composition: Portrait Kiri -> Foto Departemen Tengah (4:5) -> Portrait Kanan + Semua Anggota */}
+      <DepartmentHero department={department} />
+
+      {/* 4. Section Detail Departemen (Stacked Vertically: Atas & Bawah) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16">
+        <div className="flex flex-col gap-6 sm:gap-8">
+          {/* SECTION 1 (ATAS): Card Fokus & Misi (Full Width Horizontal) */}
+          <div className="w-full bg-slate-50/95 dark:bg-white/[0.02] rounded-2xl sm:rounded-3xl p-6 sm:p-10 border border-slate-200/80 dark:border-white/10 shadow-lg dark:shadow-2xl dark:shadow-black/40 backdrop-blur-md space-y-4">
+            {/* Label Kecil */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/25 text-accent text-xs font-bold uppercase tracking-wider">
+              <Sparkles size={13} className="text-accent" />
+              Tentang Departemen
             </div>
-            <p className="text-gray-400 text-lg leading-relaxed max-w-xl">{dept.description}</p>
+
+            {/* Judul Fokus & Misi */}
+            <h2 className="font-heading font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight leading-snug">
+              Fokus & Misi {department.name}
+            </h2>
+
+            {/* Deskripsi */}
+            <p className="text-slate-600 dark:text-gray-400 text-sm sm:text-base lg:text-lg leading-relaxed max-w-4xl font-normal">
+              {department.description}
+            </p>
           </div>
 
-          {/* Group photo or decorative placeholder */}
-          <div className="relative aspect-video rounded-[32px] overflow-hidden border border-white/10 shadow-2xl">
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0B0E14] via-transparent to-transparent z-10" />
-            {dept.photo_url ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={dept.photo_url}
-                alt={`Foto Group ${dept.name}`}
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center" style={{ background: `${dept.color}08` }}>
-                <div className="absolute inset-0 bg-grid opacity-20" />
-                <span
-                  className="font-heading font-black text-[8rem] select-none relative z-10"
-                  style={{ color: `${dept.color}15` }}
-                >
-                  {dept.name.charAt(0)}
+          {/* SECTION 2 (BAWAH): Container Program Kerja Unggulan */}
+          {department.proker && department.proker.length > 0 && (
+            <div className="w-full bg-slate-50/95 dark:bg-white/[0.02] rounded-2xl sm:rounded-3xl p-6 sm:p-10 border border-slate-200/80 dark:border-white/10 shadow-lg dark:shadow-2xl dark:shadow-black/40 backdrop-blur-md">
+              {/* Header Proker (Flex Row: Kiri & Kanan) */}
+              <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-white/10 pb-5 mb-6 sm:mb-8">
+                {/* Kiri: Ikon Target + Label */}
+                <div className="flex items-center gap-2.5 text-accent font-bold text-xs sm:text-sm uppercase tracking-widest">
+                  <Target size={16} className="text-accent" />
+                  <span>Program Kerja Unggulan</span>
+                </div>
+
+                {/* Kanan: Badge Jumlah Proker */}
+                <span className="px-3.5 py-1 rounded-full bg-slate-200/80 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-gray-300">
+                  {department.proker.length} Proker
                 </span>
               </div>
-            )}
-          </div>
-        </section>
 
-        {/* Program Kerja */}
-        {proker.length > 0 && (
-          <section className="mb-24">
-            <div className="flex items-center gap-4 mb-10">
-              <h2 className="text-2xl font-bold uppercase tracking-tight">Program Unggulan</h2>
-              <div className="h-px flex-1 bg-white/5" />
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-6">
-              {proker.map((item) => (
-                <div
-                  key={item.id}
-                  className="glass-card p-8 rounded-3xl border border-white/5 hover:border-[#72A0C1]/30 transition-all group relative overflow-hidden"
-                >
-                  <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                    <Target size={80} />
-                  </div>
-                  <div className="relative z-10 space-y-4">
-                    <div className="flex justify-between items-start">
-                      <h3 className="text-xl font-bold text-[#72A0C1]">{item.nama}</h3>
-                      <span className="text-[10px] font-black px-2 py-1 bg-white/5 rounded text-gray-500 uppercase tracking-widest">Proker</span>
-                    </div>
-                    <p className="text-gray-400 text-sm leading-relaxed">{item.description}</p>
-                    <div className="pt-4 flex items-center gap-3 border-t border-white/5">
-                      <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">
-                        <User size={14} className="text-gray-400" />
-                      </div>
-                      <div>
-                        <p className="text-[10px] text-gray-500 uppercase font-bold tracking-wider leading-none">Person In Charge</p>
-                        <p className="text-sm font-semibold text-white">{item.pj}</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Members */}
-        {members.length > 0 && (
-          <section>
-            <div className="flex items-center gap-4 mb-10">
-              <h2 className="text-2xl font-bold uppercase tracking-tight">The Minds Behind</h2>
-              <div className="h-px flex-1 bg-white/5" />
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
-              {members.map((member) => (
-                <div key={member.id} className="group">
+              {/* Daftar Proker: CSS Grid (Mobile: 1 kol, Tablet: 2 kol, Desktop: 3 kol) */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                {department.proker.map((item, idx) => (
                   <div
-                    className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/5 mb-3 flex items-center justify-center"
-                    style={{ background: member.photo_url ? undefined : `${dept.color}10` }}
+                    key={idx}
+                    className="p-5 sm:p-6 rounded-2xl bg-white/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/5 hover:border-accent/40 hover:bg-white dark:hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between group/card shadow-sm hover:shadow-md"
                   >
-                    {member.photo_url ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={member.photo_url}
-                        alt={member.name}
-                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-500"
-                      />
-                    ) : (
-                      <span
-                        className="font-heading font-black text-5xl"
-                        style={{ color: `${dept.color}40` }}
-                      >
-                        {member.name.charAt(0)}
-                      </span>
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </div>
-                  <p className="text-sm font-bold text-white truncate group-hover:text-[#72A0C1] transition-colors">
-                    {member.name}
-                  </p>
-                  <p className="text-[10px] text-gray-500 uppercase tracking-widest font-bold leading-tight mt-1">
-                    {member.position}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
+                    <div>
+                      {/* Judul Proker */}
+                      <h3 className="font-heading font-bold text-slate-900 dark:text-white text-sm sm:text-base tracking-wide uppercase mb-2 group-hover/card:text-accent transition-colors leading-snug">
+                        {item.nama}
+                      </h3>
 
-        {/* Empty state */}
-        {members.length === 0 && proker.length === 0 && (
-          <div className="text-center py-16 text-gray-500">
-            <Users size={40} className="mx-auto mb-3 opacity-20" />
-            <p>Data departemen belum lengkap.</p>
-          </div>
-        )}
-      </div>
+                      {/* Deskripsi Proker */}
+                      <p className="text-slate-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed mb-6 font-normal">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    {/* Penanggung Jawab (PJ) */}
+                    <div className="text-xs text-slate-500 dark:text-gray-400 flex items-center gap-2 pt-3 border-t border-slate-200 dark:border-white/5 mt-auto">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                      <span className="truncate">
+                        PJ: <strong className="text-slate-800 dark:text-gray-200 font-semibold">{item.pj}</strong>
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
     </main>
   );
 }

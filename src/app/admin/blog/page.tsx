@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Edit3, Trash2, Eye, EyeOff, Search, X, Save, ArrowLeft } from "lucide-react";
+import { Plus, Edit3, Trash2, Search, Save, ArrowLeft } from "lucide-react";
 import { MOCK_POSTS } from "@/lib/mock-data";
 import { BlogPost } from "@/types";
 import { formatDate, slugify } from "@/lib/utils";
@@ -235,54 +235,56 @@ export default function AdminBlogPage() {
 
       {/* Table */}
       <div className="glass-card rounded-2xl overflow-hidden">
-        <table className="w-full">
-          <thead>
-            <tr className="border-b border-[rgba(114,160,193,0.1)]">
-              <th className="text-left px-5 py-3.5 text-xs font-semibold text-[#6B7280] uppercase tracking-wider">Judul</th>
-              <th className="text-left px-5 py-3.5 text-xs font-semibold text-[#6B7280] uppercase tracking-wider hidden sm:table-cell">Kategori</th>
-              <th className="text-left px-5 py-3.5 text-xs font-semibold text-[#6B7280] uppercase tracking-wider hidden md:table-cell">Tanggal</th>
-              <th className="text-left px-5 py-3.5 text-xs font-semibold text-[#6B7280] uppercase tracking-wider">Status</th>
-              <th className="text-right px-5 py-3.5 text-xs font-semibold text-[#6B7280] uppercase tracking-wider">Aksi</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filtered.map((post) => (
-              <tr key={post.id} className="border-b border-[rgba(114,160,193,0.06)] hover:bg-[rgba(114,160,193,0.03)] transition-colors last:border-0">
-                <td className="px-5 py-4">
-                  <p className="text-white text-sm font-medium line-clamp-1">{post.title}</p>
-                  <p className="text-[#4B5563] text-xs mt-0.5">{post.author_name}</p>
-                </td>
-                <td className="px-5 py-4 hidden sm:table-cell">
-                  <span className="px-2.5 py-1 rounded-full text-xs bg-[rgba(114,160,193,0.1)] text-[#72A0C1]">{post.category}</span>
-                </td>
-                <td className="px-5 py-4 text-sm text-[#6B7280] hidden md:table-cell">{formatDate(post.created_at)}</td>
-                <td className="px-5 py-4">
-                  <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${post.published ? "bg-green-500/10 text-green-400" : "bg-yellow-500/10 text-yellow-400"}`}>
-                    {post.published ? "Publik" : "Draft"}
-                  </span>
-                </td>
-                <td className="px-5 py-4">
-                  <div className="flex items-center justify-end gap-1">
-                    <button
-                      onClick={() => openEdit(post)}
-                      className="p-2 rounded-lg text-[#6B7280] hover:text-[#72A0C1] hover:bg-[rgba(114,160,193,0.08)] transition-all"
-                      title="Edit"
-                    >
-                      <Edit3 size={14} />
-                    </button>
-                    <button
-                      onClick={() => handleDelete(post.id)}
-                      className="p-2 rounded-lg text-[#6B7280] hover:text-red-400 hover:bg-red-500/10 transition-all"
-                      title="Hapus"
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                  </div>
-                </td>
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr className="border-b border-[rgba(114,160,193,0.1)]">
+                <th className="text-left px-5 py-3.5 text-xs font-semibold text-[#6B7280] uppercase tracking-wider">Judul</th>
+                <th className="text-left px-5 py-3.5 text-xs font-semibold text-[#6B7280] uppercase tracking-wider hidden sm:table-cell">Kategori</th>
+                <th className="text-left px-5 py-3.5 text-xs font-semibold text-[#6B7280] uppercase tracking-wider hidden md:table-cell">Tanggal</th>
+                <th className="text-left px-5 py-3.5 text-xs font-semibold text-[#6B7280] uppercase tracking-wider">Status</th>
+                <th className="text-right px-5 py-3.5 text-xs font-semibold text-[#6B7280] uppercase tracking-wider">Aksi</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {filtered.map((post) => (
+                <tr key={post.id} className="border-b border-[rgba(114,160,193,0.06)] hover:bg-[rgba(114,160,193,0.03)] transition-colors last:border-0">
+                  <td className="px-5 py-4 min-w-[200px]">
+                    <p className="text-white text-sm font-medium line-clamp-1">{post.title}</p>
+                    <p className="text-[#4B5563] text-xs mt-0.5">{post.author_name}</p>
+                  </td>
+                  <td className="px-5 py-4 hidden sm:table-cell whitespace-nowrap">
+                    <span className="px-2.5 py-1 rounded-full text-xs bg-[rgba(114,160,193,0.1)] text-[#72A0C1]">{post.category}</span>
+                  </td>
+                  <td className="px-5 py-4 text-sm text-[#6B7280] hidden md:table-cell whitespace-nowrap">{formatDate(post.created_at)}</td>
+                  <td className="px-5 py-4 whitespace-nowrap">
+                    <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${post.published ? "bg-green-500/10 text-green-400" : "bg-yellow-500/10 text-yellow-400"}`}>
+                      {post.published ? "Publik" : "Draft"}
+                    </span>
+                  </td>
+                  <td className="px-5 py-4 whitespace-nowrap">
+                    <div className="flex items-center justify-end gap-1">
+                      <button
+                        onClick={() => openEdit(post)}
+                        className="p-2 rounded-lg text-[#6B7280] hover:text-[#72A0C1] hover:bg-[rgba(114,160,193,0.08)] transition-all"
+                        title="Edit"
+                      >
+                        <Edit3 size={14} />
+                      </button>
+                      <button
+                        onClick={() => handleDelete(post.id)}
+                        className="p-2 rounded-lg text-[#6B7280] hover:text-red-400 hover:bg-red-500/10 transition-all"
+                        title="Hapus"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );
